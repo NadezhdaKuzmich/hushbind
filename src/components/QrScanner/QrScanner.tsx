@@ -1,5 +1,6 @@
 import { Trans } from '@lingui/react/macro'
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
+import { errorName } from '../../lib/errors'
 import { Button } from '../Button'
 import { createDecoder, type QrDecoder } from './decoders'
 import styles from './QrScanner.module.css'
@@ -20,9 +21,7 @@ type Problem = 'unsupported' | 'denied' | 'noCamera' | 'failed'
 const SCAN_INTERVAL_MS = 250
 
 function problemOf(error: unknown): Problem {
-  // Read `name` from any object: a DOMException may come from another realm (pitfall 51)
-  const name =
-    typeof error === 'object' && error !== null && 'name' in error ? String(error.name) : ''
+  const name = errorName(error)
   if (name === 'NotAllowedError' || name === 'SecurityError') return 'denied'
   if (name === 'NotFoundError' || name === 'OverconstrainedError') return 'noCamera'
   return 'failed'

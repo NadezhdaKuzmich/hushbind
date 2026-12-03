@@ -3,7 +3,10 @@ import { openDb, VaultStore, type Pair } from '../../lib/store'
 import { createPairsStore, type PairsStore } from './pairsStore'
 
 // Created on import, but touches IndexedDB only on the first `load()`
-const deviceStore = createPairsStore(async () => VaultStore.open(await openDb()))
+const deviceStore = createPairsStore(async () => VaultStore.open(await openDb()), {
+  // Other tabs of the app hear about changes; old browsers simply stay single-tab
+  signal: 'BroadcastChannel' in globalThis ? new BroadcastChannel('hushbind-pairs') : null,
+})
 
 const PairsContext = createContext<PairsStore>(deviceStore)
 

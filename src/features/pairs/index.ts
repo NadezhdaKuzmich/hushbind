@@ -1,6 +1,6 @@
 export { MissingContact } from './MissingContact'
 export { PairsProvider, usePair, usePairs, usePairsStore } from './PairsContext'
 export { createPairsStore } from './pairsStore'
-export type { PairsStore } from './pairsStore'
+export type { ChangeSignal, PairsStore, PairsStoreOptions } from './pairsStore'
 export { VaultBoundary } from './VaultBoundary'
 export type { VaultBoundaryProps } from './VaultBoundary'

@@ -38,10 +38,27 @@ export interface PairsStore {
 }
 
 /**
+ * Something that carries "the vault changed" between tabs: a BroadcastChannel in the app,
+ * a fake in tests. A message never comes back to the tab that sent it.
+ */
+export interface ChangeSignal {
+  postMessage: (message: 'changed') => void
+  addEventListener: (type: 'message', listener: () => void) => void
+}
+
+export interface PairsStoreOptions {
+  /** Tell other tabs about changes and hear theirs. Without it the store is single-tab. */
+  signal?: ChangeSignal | null
+}
+
+/**
  * Plain functions in a closure, not a class: `store.subscribe` can be passed around
  * without losing `this` (see pitfall 26).
  */
-export function createPairsStore(openVault: () => Promise<VaultStore>): PairsStore {
+export function createPairsStore(
+  openVault: () => Promise<VaultStore>,
+  { signal = null }: PairsStoreOptions = {},
+): PairsStore {
   let vault: VaultStore | null = null
   let pairs: readonly Pair[] = []
   let loading: Promise<void> | null = null
@@ -53,8 +70,21 @@ export function createPairsStore(openVault: () => Promise<VaultStore>): PairsSto
 
   async function refresh(store: VaultStore) {
     pairs = await store.listPairs()
+    // A pair removed (here or in another tab) must not leave its keys behind in memory
+    const present = new Set(pairs.map((pair) => pair.id))
+    for (const id of [...keys.keys(), ...verifiers.keys()]) {
+      if (!present.has(id)) {
+        keys.delete(id)
+        verifiers.delete(id)
+      }
+    }
     for (const listener of listeners) listener()
   }
+
+  // Another tab changed the vault: read it again, so this tab never shows a removed contact
+  signal?.addEventListener('message', () => {
+    if (vault) void refresh(vault)
+  })
 
   function load(): Promise<void> {
     loading ??= openVault()
@@ -102,6 +132,7 @@ export function createPairsStore(openVault: () => Promise<VaultStore>): PairsSto
     if (!vault) throw new Error('Vault is not open')
     const result = await action(vault)
     await refresh(vault)
+    signal?.postMessage('changed')
     return result
   }
 

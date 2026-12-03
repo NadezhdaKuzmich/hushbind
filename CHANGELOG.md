@@ -40,6 +40,8 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), versions follo
 - Installable app (web app manifest, icons) that works offline after one visit: a service worker
   precaches every screen; a Home Screen tip on the contacts screen (T26).
 - “Something went wrong → Reload” screen instead of a blank page when a screen fails to load.
+- Two tabs stay in sync: vault writes take a Web Lock shared by all tabs, and other tabs
+  refresh through a BroadcastChannel.
 
 - Stage 0 project: Vite 8, React 19 with React Compiler, TypeScript strict, Lingui, CSS Modules
   with dark and light design tokens.
@@ -62,3 +64,5 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), versions follo
 - Parallel vault changes could overwrite each other; writes now run one at a time.
 - `useTotpCode` could briefly show the previous key’s code after the key changed.
 - Flaky accessibility test on live screens: axe now runs inside `act`.
+- Opening a brand-new vault in two tabs at once could create two keys and make the first tab’s
+  data unreadable; the key is now created with an atomic `add`.

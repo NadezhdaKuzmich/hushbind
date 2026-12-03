@@ -14,6 +14,7 @@ import {
   type ResponderState,
   type WireMessage,
 } from '../../lib/crypto'
+import { errorName } from '../../lib/errors'
 
 /** An invite is good for 10 minutes (threat model T10). */
 export const INVITE_TTL_SECONDS = 10 * 60
@@ -98,9 +99,8 @@ async function withKeyChecks<T>(work: () => Promise<T>): Promise<T> {
     return await work()
   } catch (error) {
     if (error instanceof PairingError) throw new RemotePairingError('keyChanged')
-    // By name, not instanceof: a DOMException from another realm (iframe, Node in tests)
-    // is a different class with the same name
-    if (error instanceof Error && error.name === 'DataError') throw new RemotePairingError('badKey')
+    // By name, not instanceof: see errorName
+    if (errorName(error) === 'DataError') throw new RemotePairingError('badKey')
     throw error
   }
 }

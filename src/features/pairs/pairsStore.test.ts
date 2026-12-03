@@ -1,6 +1,25 @@
 import type { PairingResult } from '../../lib/crypto'
 import { openDb, VaultStore } from '../../lib/store'
-import { createPairsStore } from './pairsStore'
+import { createPairsStore, type ChangeSignal } from './pairsStore'
+
+/** Fake BroadcastChannel network: delivers to every OTHER tab, never back to the sender. */
+function createTabs() {
+  const tabs: (() => void)[][] = []
+  return (): ChangeSignal => {
+    const mine: (() => void)[] = []
+    tabs.push(mine)
+    return {
+      postMessage: () => {
+        for (const other of tabs) {
+          if (other !== mine) for (const listener of other) queueMicrotask(listener)
+        }
+      },
+      addEventListener: (_type, listener) => {
+        mine.push(listener)
+      },
+    }
+  }
+}
 
 const RESULT: PairingResult = { role: 'initiator', pairSecret: new Uint8Array(32), sas: '000000' }
 
@@ -86,6 +105,28 @@ describe('createPairsStore', () => {
 
     await store.remove(mom.id)
     expect(store.verifierFor(mom.id, checkKey)).not.toBe(verifier)
+  })
+
+  it('shows changes made in another tab', async () => {
+    const name = `pairs-tabs-${String(++dbCounter)}`
+    const openShared = async () => VaultStore.open(await openDb(name))
+    const newTab = createTabs()
+    const tabA = createPairsStore(openShared, { signal: newTab() })
+    const tabB = createPairsStore(openShared, { signal: newTab() })
+    await Promise.all([tabA.load(), tabB.load()])
+
+    const mom = await tabA.add('Mom', RESULT)
+    await vi.waitFor(() => {
+      expect(tabB.getSnapshot().map((pair) => pair.name)).toEqual(['Mom'])
+    })
+
+    // Removed in A: B drops it from the list and forgets its keys
+    const keysInB = tabB.keysFor(mom)
+    await tabA.remove(mom.id)
+    await vi.waitFor(() => {
+      expect(tabB.getSnapshot()).toEqual([])
+    })
+    expect(tabB.keysFor(mom)).not.toBe(keysInB)
   })
 
   it('ignores retry() when nothing failed', async () => {

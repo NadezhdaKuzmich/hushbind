@@ -39,6 +39,33 @@ test.describe('contacts', () => {
     await expect(page.getByRole('heading', { name: 'Code matches' })).toBeVisible()
   })
 
+  test('two tabs stay in sync without reloading', async ({ context }) => {
+    // Same context = same browser profile: two tabs share IndexedDB, Web Locks, BroadcastChannel
+    const tabA = await context.newPage()
+    const tabB = await context.newPage()
+    await tabB.goto('/#/app')
+    await expect(tabB.getByText(/No contacts yet/)).toBeVisible()
+
+    await tabA.goto('/#/app/pair/demo')
+    await tabA.getByRole('button', { name: 'Start' }).click()
+    await tabA.getByRole('button', { name: 'Send to phone B' }).click()
+    await tabA.getByRole('button', { name: 'Send to phone A' }).click()
+    await tabA.getByRole('button', { name: 'Send to phone B' }).click()
+    await tabA.getByRole('button', { name: 'They match' }).click()
+    await tabA.getByRole('button', { name: 'Save both contacts' }).click()
+
+    // Tab B shows both contacts without a reload
+    await expect(tabB.getByText('Demo phone B', { exact: true })).toBeVisible()
+    await expect(tabB.getByText('Demo phone A', { exact: true })).toBeVisible()
+
+    // Removed in B, gone in A
+    await tabA.goto('/#/app')
+    await tabB.getByRole('button', { name: 'Remove Demo phone A' }).click()
+    await tabB.getByRole('button', { name: 'Remove', exact: true }).click()
+    await expect(tabA.getByText('Demo phone A', { exact: true })).toHaveCount(0)
+    await expect(tabA.getByText('Demo phone B', { exact: true })).toBeVisible()
+  })
+
   test('an attacker in the middle shows up as different check numbers', async ({ page }) => {
     await page.goto('/#/app/pair/demo')
     await page.getByRole('checkbox', { name: 'Put an attacker in the middle' }).check()

@@ -9,6 +9,7 @@ import {
   type PairingResult,
   type PairingRole,
 } from '../crypto'
+import { errorName } from '../errors'
 import type { Db } from './db'
 
 /** One person you are paired with. */
@@ -43,7 +44,7 @@ function validName(name: string): string {
  * Encrypted list of pairs on this device.
  * Every write re-encrypts the whole vault with a fresh IV — the list is tiny, and
  * one blob is simpler and safer than per-record encryption.
- * Changes run one at a time (see `#exclusive`), so parallel calls never lose an update.
+ * Changes run one at a time, across tabs too (see `#exclusive`), so no update is lost.
  */
 export class VaultStore {
   readonly #db: Db
@@ -55,13 +56,24 @@ export class VaultStore {
     this.#key = key
   }
 
-  /** Loads the vault key, creating it on first run. */
+  /**
+   * Loads the vault key, creating it on first run.
+   * Two tabs opening at once must agree on ONE key: `add` (unlike `put`) fails if a key is
+   * already there, so exactly one tab's key wins and the other reads it. With `put` the second
+   * tab would overwrite the first key, and whatever the first tab sealed would be lost.
+   */
   static async open(db: Db): Promise<VaultStore> {
-    let key = await db.get('keys', 'vault')
-    if (!key) {
-      key = await generateVaultKey()
-      await db.put('keys', key, 'vault')
+    const existing = await db.get('keys', 'vault')
+    if (existing) return new VaultStore(db, existing)
+
+    try {
+      await db.add('keys', await generateVaultKey(), 'vault')
+    } catch (error) {
+      // Another tab won the race; any other failure is real
+      if (errorName(error) !== 'ConstraintError') throw error
     }
+    const key = await db.get('keys', 'vault')
+    if (!key) throw new Error('Vault key missing after creation')
     return new VaultStore(db, key)
   }
 
@@ -76,9 +88,16 @@ export class VaultStore {
 
   /**
    * Read-modify-write is not atomic: two parallel changes would both read the old list,
-   * and the second write would drop the first change. The queue runs them in turn.
+   * and the second write would drop the first change. So changes run one at a time:
+   * - Web Locks, where available: one lock for ALL tabs of this site;
+   * - otherwise a queue inside this tab (old browsers, tests).
+   *
+   * @see https://developer.mozilla.org/docs/Web/API/Web_Locks_API
    */
   #exclusive<T>(change: () => Promise<T>): Promise<T> {
+    if ('locks' in navigator) {
+      return navigator.locks.request(`hushbind-vault:${this.#db.name}`, change)
+    }
     const run = this.#queue.then(change)
     // A failed change must not block the ones after it
     this.#queue = run.catch(() => undefined)
