@@ -1,10 +1,11 @@
 import { i18n } from '@lingui/core'
 import { I18nProvider } from '@lingui/react'
 import { lazy, Suspense } from 'react'
+import { ErrorBoundary } from './components/ErrorBoundary'
 import { LandingPage } from './features/landing'
 import { NotFoundPage } from './features/not-found'
-import { PageLoading, SiteFooter, SiteHeader } from './layout'
-import { MAIN_ID, parseRoute, useHash, useNavigationFocus, type Route } from './router'
+import { AppCrash, PageLoading, SiteFooter, SiteHeader } from './layout'
+import { MAIN_ID, parseRoute, toHref, useHash, useNavigationFocus, type Route } from './router'
 
 // App screens load on demand: landing visitors don't download IndexedDB and pairing code
 const ContactsPage = lazy(async () => {
@@ -47,14 +48,20 @@ function Screen({ route }: { route: Route }) {
 export function App() {
   const hash = useHash()
   useNavigationFocus(hash)
+  const route = parseRoute(hash)
+  // One key per screen (not per hash): moving to another screen clears a crash,
+  // while landing anchors (#how → #why) don't remount the landing
+  const screenKey = route.name === 'landing' ? 'landing' : toHref(route)
 
   return (
     <I18nProvider i18n={i18n}>
       <SiteHeader />
       <main id={MAIN_ID} tabIndex={-1}>
-        <Suspense fallback={<PageLoading />}>
-          <Screen route={parseRoute(hash)} />
-        </Suspense>
+        <ErrorBoundary key={screenKey} fallback={() => <AppCrash />}>
+          <Suspense fallback={<PageLoading />}>
+            <Screen route={route} />
+          </Suspense>
+        </ErrorBoundary>
       </main>
       <SiteFooter />
     </I18nProvider>

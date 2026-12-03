@@ -98,13 +98,13 @@ It does **not** detect deepfakes, block calls or verify phone numbers.
 
 ### Server and account (E4, E6)
 
-| ID  | Threat                                                  | Mitigation                                                                                                                                             | Status      |
-| --- | ------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------ | ----------- |
-| T22 | Server breach exposes secrets                           | Zero-knowledge: server stores only AES-GCM ciphertext; keys never leave devices                                                                        | 🛠 2         |
-| T23 | Server reveals who is paired with whom                  | Random pair IDs, no contact lists, no phone numbers or emails stored                                                                                   | 🛠 2         |
-| T24 | Server deletes or withholds data                        | Local vault is the source of truth; recovery key restores from any backup copy                                                                         | 🛠 2         |
-| T25 | Account takeover via “forgot password” or fake support  | No passwords, emails or phone numbers exist, so there is nothing to reset. Recovery only with the recovery key (later: 2-of-3 trusted people, Shamir). | 🛠 2         |
-| T26 | Safari evicts site storage after 7 days without a visit | Ask users to add the app to the Home Screen; recovery key; re-pair flow                                                                                | ⚠️ accepted |
+| ID  | Threat                                                  | Mitigation                                                                                                                                                                                          | Status                                            |
+| --- | ------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------- |
+| T22 | Server breach exposes secrets                           | Zero-knowledge: server stores only AES-GCM ciphertext; keys never leave devices                                                                                                                     | 🛠 2                                               |
+| T23 | Server reveals who is paired with whom                  | Random pair IDs, no contact lists, no phone numbers or emails stored                                                                                                                                | 🛠 2                                               |
+| T24 | Server deletes or withholds data                        | Local vault is the source of truth; recovery key restores from any backup copy                                                                                                                      | 🛠 2                                               |
+| T25 | Account takeover via “forgot password” or fake support  | No passwords, emails or phone numbers exist, so there is nothing to reset. Recovery only with the recovery key (later: 2-of-3 trusted people, Shamir).                                              | 🛠 2                                               |
+| T26 | Safari evicts site storage after 7 days without a visit | The app is installable (web app manifest) and works offline; the contacts screen asks to add it to the Home Screen, where Safari does not apply the 7-day rule. Later: recovery key and re-pairing. | ✅ installable + tip; ⚠️ browser-tab use accepted |
 
 ## 6. Out of scope
 

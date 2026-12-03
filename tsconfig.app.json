@@ -27,5 +27,7 @@
     "erasableSyntaxOnly": true,
     "noFallthroughCasesInSwitch": true
   },
-  "include": ["src"]
+  "include": ["src"],
+  // The service worker has its own globals (self, caches, clients): see tsconfig.sw.json
+  "exclude": ["src/sw"]
 }

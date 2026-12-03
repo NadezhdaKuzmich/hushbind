@@ -37,6 +37,9 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), versions follo
 - CI checks the translation catalog is up to date (`npm run i18n:check`); catalog without line
   numbers.
 - “Open the app” in the header and the final call to action.
+- Installable app (web app manifest, icons) that works offline after one visit: a service worker
+  precaches every screen; a Home Screen tip on the contacts screen (T26).
+- “Something went wrong → Reload” screen instead of a blank page when a screen fails to load.
 
 - Stage 0 project: Vite 8, React 19 with React Compiler, TypeScript strict, Lingui, CSS Modules
   with dark and light design tokens.

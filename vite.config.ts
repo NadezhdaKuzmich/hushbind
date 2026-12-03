@@ -40,6 +40,27 @@ function contentSecurityPolicy(): Plugin {
   }
 }
 
+/**
+ * Builds src/sw/sw.ts into dist/sw.js (fixed name: the worker's URL must not change) and writes
+ * precache.json — every JS/CSS file of this build — so the app works offline after one visit.
+ * Fonts are not precached: offline, the system font is fine.
+ */
+function serviceWorker(): Plugin {
+  return {
+    name: 'hushbind:sw',
+    apply: 'build',
+    buildStart() {
+      this.emitFile({ type: 'chunk', id: 'src/sw/sw.ts', fileName: 'sw.js' })
+    },
+    generateBundle(_options, bundle) {
+      const files = Object.keys(bundle).filter(
+        (name) => name.startsWith('assets/') && /\.(?:js|css)$/.test(name),
+      )
+      this.emitFile({ type: 'asset', fileName: 'precache.json', source: JSON.stringify(files) })
+    },
+  }
+}
+
 export default defineConfig({
   base: resolveBase(),
   plugins: [
@@ -47,7 +68,12 @@ export default defineConfig({
     babel({ presets: [reactCompilerPreset()] }),
     react(),
     contentSecurityPolicy(),
+    serviceWorker(),
   ],
+  define: {
+    // New value every build: a new sw.js byte-for-byte, so browsers install the update
+    __BUILD_ID__: JSON.stringify(Date.now().toString(36)),
+  },
   build: {
     target: 'es2022',
     sourcemap: false,
@@ -62,7 +88,14 @@ export default defineConfig({
     coverage: {
       provider: 'v8',
       include: ['src/**/*.{ts,tsx}'],
-      exclude: ['src/**/*.test.{ts,tsx}', 'src/test/**', 'src/main.tsx', 'src/i18n/locales/**'],
+      // sw.ts runs only in a real browser: covered by e2e/pwa.spec.ts, not by jsdom
+      exclude: [
+        'src/**/*.test.{ts,tsx}',
+        'src/test/**',
+        'src/main.tsx',
+        'src/sw/**',
+        'src/i18n/locales/**',
+      ],
       // Branch % is skewed by React Compiler memo checks, so lines/functions are the gate
       thresholds: { lines: 85, functions: 85 },
     },

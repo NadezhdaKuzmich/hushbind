@@ -1,3 +1,4 @@
+export { AppCrash } from './AppCrash'
 export { AppPage } from './AppPage'
 export type { AppPageProps } from './AppPage'
 export { PageLoading } from './PageLoading'

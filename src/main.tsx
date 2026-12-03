@@ -10,6 +10,7 @@ import { createRoot } from 'react-dom/client'
 import { App } from './App'
 import { activateLocale, detectLocale } from './i18n/locale'
 import { FramedNotice, isFramed } from './layout/FramedNotice'
+import { registerServiceWorker } from './registerServiceWorker'
 
 const LOCALE_STORAGE_KEY = 'hushbind:locale'
 
@@ -29,12 +30,14 @@ async function start(): Promise<void> {
   // Load messages before the first render: no flash of untranslated ids
   await activateLocale(detectLocale(readSavedLocale(), navigator.languages))
 
+  const framed = isFramed()
   createRoot(root).render(
     <StrictMode>
       {/* Inside someone else's page: no app at all, so nothing to click-jack */}
-      {isFramed() ? <FramedNotice /> : <App />}
+      {framed ? <FramedNotice /> : <App />}
     </StrictMode>,
   )
+  if (!framed) registerServiceWorker()
 }
 
 void start()

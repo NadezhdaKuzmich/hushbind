@@ -23,6 +23,7 @@ code that changes every 30 seconds.
    call back”, and checking pauses for 5 minutes. Your own code is never accepted here.
 
 Everything stays on the device in an AES-GCM encrypted IndexedDB vault; nothing is sent anywhere.
+Add it to the Home Screen: it then works offline and the browser won’t clear its data.
 
 ## Quick start
 

@@ -128,6 +128,27 @@ describe('ContactsPage', () => {
     )
   })
 
+  it('suggests adding to the Home Screen, but not when already installed', async () => {
+    const { unmount } = await renderContacts()
+    await screen.findByText(/No contacts yet/)
+    expect(screen.getByRole('complementary', { name: 'Tip' })).toHaveTextContent(/Home Screen/)
+    unmount()
+
+    const standalone = vi
+      .spyOn(window, 'matchMedia')
+      .mockImplementation(
+        (query: string) =>
+          ({ matches: query.includes('standalone'), media: query }) as MediaQueryList,
+      )
+    try {
+      await renderContacts()
+      await screen.findByText(/No contacts yet/)
+      expect(screen.queryByRole('complementary', { name: 'Tip' })).not.toBeInTheDocument()
+    } finally {
+      standalone.mockRestore()
+    }
+  })
+
   it('has no accessibility violations', async () => {
     const { container } = await renderContacts(['Mom'])
     await screen.findByRole('list')

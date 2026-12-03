@@ -55,6 +55,10 @@ msgstr "A voice can be cloned. <0>A shared secret can’t.</0>"
 msgid "Accounts use passkeys — no email, no phone number, no password. The server stores only encrypted data it can’t read."
 msgstr "Accounts use passkeys — no email, no phone number, no password. The server stores only encrypted data it can’t read."
 
+#: src/features/contacts/InstallTip.tsx
+msgid "Add Hushbind to your Home Screen: it opens like an app, works without internet, and the browser won’t clear your contacts after a week without visits."
+msgstr "Add Hushbind to your Home Screen: it opens like an app, works without internet, and the browser won’t clear your contacts after a week without visits."
+
 #: src/features/landing/FinalCta.tsx
 msgid "Agree on a code before the call comes"
 msgstr "Agree on a code before the call comes"
@@ -556,6 +560,14 @@ msgstr "Ready."
 msgid "Real call"
 msgstr "Real call"
 
+#: src/layout/AppCrash.tsx
+msgid "Reload"
+msgstr "Reload"
+
+#: src/layout/AppCrash.tsx
+msgid "Reload the page. If Hushbind was just updated, this loads the new version. Your contacts stay on this device."
+msgstr "Reload the page. If Hushbind was just updated, this loads the new version. Your contacts stay on this device."
+
 #: src/features/contacts/ContactItem.tsx
 #: src/features/contacts/RemoveConfirm.tsx
 msgid "Remove"
@@ -666,6 +678,10 @@ msgstr "Slide {0}: {1}"
 #: src/features/landing/HowItWorks.tsx
 msgid "Something feels off? Ask"
 msgstr "Something feels off? Ask"
+
+#: src/layout/AppCrash.tsx
+msgid "Something went wrong"
+msgstr "Something went wrong"
 
 #: src/features/pair/PairDemo.tsx
 msgid "Something went wrong, and nothing was saved."
@@ -793,6 +809,10 @@ msgstr "This message is from another version of Hushbind. Update the app on both
 #: src/features/pair/RemotePairing.tsx
 msgid "This pairing took more than 10 minutes. Nothing was saved. Start again."
 msgstr "This pairing took more than 10 minutes. Nothing was saved. Start again."
+
+#: src/features/contacts/InstallTip.tsx
+msgid "Tip"
+msgstr "Tip"
 
 #: src/layout/FramedNotice.tsx
 msgid "To keep your codes safe, Hushbind only works in its own tab."
