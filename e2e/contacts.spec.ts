@@ -12,6 +12,24 @@ test.describe('contacts', () => {
     await expect(page.getByRole('alert')).toHaveCount(0)
   })
 
+  test('first visit shows the three rules; after “Got it”, a link to them', async ({ page }) => {
+    await page.goto('/#/app')
+    const intro = page.getByRole('heading', { name: 'Three rules before your first call' })
+    await expect(intro).toBeVisible()
+    await page.getByRole('button', { name: 'Got it' }).click()
+
+    await page.reload()
+    await expect(page.getByText(/No contacts yet/)).toBeVisible()
+    await expect(intro).toHaveCount(0)
+    await page.getByRole('link', { name: 'The three rules' }).click()
+    await expect(page.getByRole('heading', { level: 1, name: 'The three rules' })).toBeVisible()
+
+    const results = await new AxeBuilder({ page })
+      .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'])
+      .analyze()
+    expect(results.violations.map((v) => `${v.id}: ${v.help}`)).toEqual([])
+  })
+
   test('pair on this device, then a code from one contact checks out on the other', async ({
     page,
   }) => {

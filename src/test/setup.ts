@@ -66,6 +66,8 @@ afterEach(() => {
   scrollTo.mockClear()
   // The URL lives on the shared window: a hash left by one test would route the next one
   window.history.replaceState(null, '', '/')
+  // So does storage: "rules seen" in one test would hide them in the next
+  localStorage.clear()
 })
 
 // Any console.error/warn fails the test: React warnings can't scroll by unnoticed

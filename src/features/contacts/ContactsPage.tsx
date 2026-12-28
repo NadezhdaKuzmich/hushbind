@@ -3,6 +3,7 @@ import { ButtonLink } from '../../components/Button'
 import { AppPage } from '../../layout'
 import { toHref } from '../../router'
 import { VaultBoundary } from '../pairs'
+import { RulesIntro } from '../rules'
 import { ContactList } from './ContactList'
 import { InstallTip } from './InstallTip'
 
@@ -22,6 +23,7 @@ export function ContactsPage() {
       <ButtonLink href={toHref({ name: 'pair', mode: 'choose' })}>
         <Trans>Pair with someone</Trans>
       </ButtonLink>
+      <RulesIntro />
       <VaultBoundary>
         <ContactList />
       </VaultBoundary>

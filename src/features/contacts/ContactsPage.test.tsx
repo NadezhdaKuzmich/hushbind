@@ -30,9 +30,19 @@ describe('ContactsPage', () => {
     expect(document.title).toBe('My contacts · Hushbind')
   })
 
+  it('shows the three rules on the first visit, above the contacts', async () => {
+    await renderContacts()
+    expect(
+      screen.getByRole('heading', { name: 'Three rules before your first call' }),
+    ).toBeVisible()
+    // Wait for the list too: a test that ends before it loads leaks into the next one
+    expect(await screen.findByText(/No contacts yet/)).toBeVisible()
+  })
+
   it('lists contacts with the pairing date', async () => {
     await renderContacts(['Mom', 'Dad'])
-    const list = await screen.findByRole('list')
+    // The rules are a list too: look inside the Contacts region
+    const list = within(await screen.findByRole('region', { name: 'Contacts' })).getByRole('list')
     const items = within(list).getAllByRole('listitem')
     expect(items.map((item) => within(item).getByText(/^(Mom|Dad)$/).textContent)).toEqual([
       'Mom',
@@ -151,7 +161,7 @@ describe('ContactsPage', () => {
 
   it('has no accessibility violations', async () => {
     const { container } = await renderContacts(['Mom'])
-    await screen.findByRole('list')
+    await screen.findByRole('button', { name: 'Rename Mom' })
     await expectNoA11yViolations(container)
   })
 })

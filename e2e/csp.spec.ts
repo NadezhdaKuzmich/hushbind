@@ -49,6 +49,8 @@ test('no CSP or Trusted Types violations across the app', async ({ page }) => {
   await page.getByRole('button', { name: 'Check', exact: true }).click()
   await expect(page.getByRole('alert')).toBeVisible()
 
+  await page.goto('/#/app/rules')
+  await expect(page.getByRole('heading', { level: 1, name: 'The three rules' })).toBeVisible()
   await page.goto('/#/app/pair/start')
   await expect(page.getByRole('img', { name: 'QR code: Your invite' })).toBeVisible()
   await page.goto('/#/app/pair/join')

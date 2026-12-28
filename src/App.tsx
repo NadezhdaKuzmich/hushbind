@@ -20,6 +20,10 @@ const PairPage = lazy(async () => {
   const { PairPage } = await import('./features/pair')
   return { default: PairPage }
 })
+const RulesPage = lazy(async () => {
+  const { RulesPage } = await import('./features/rules')
+  return { default: RulesPage }
+})
 const CheckPage = lazy(async () => {
   const { CheckPage } = await import('./features/check')
   return { default: CheckPage }
@@ -32,6 +36,8 @@ function Screen({ route }: { route: Route }) {
       return <LandingPage />
     case 'contacts':
       return <ContactsPage />
+    case 'rules':
+      return <RulesPage />
     case 'pair':
       return <PairPage mode={route.mode} />
     case 'prove':

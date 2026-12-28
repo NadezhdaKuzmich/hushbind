@@ -6,6 +6,8 @@ export type Route =
   /** Marketing page. `anchor` is an in-page section like `how`, or null. */
   | { name: 'landing'; anchor: string | null }
   | { name: 'contacts' }
+  /** The three rules on their own screen. */
+  | { name: 'rules' }
   /** Pair with someone: choose, start (show invite), join (got invite) or the on-device demo. */
   | { name: 'pair'; mode: PairMode }
   /** My code for one contact. `pairId` is the random id from the vault. */
@@ -39,6 +41,8 @@ export function parseRoute(hash: string): Route {
       return { name: 'landing', anchor: null }
     case '/app':
       return { name: 'contacts' }
+    case '/app/rules':
+      return { name: 'rules' }
     case '/app/pair':
       return { name: 'pair', mode: 'choose' }
     case '/app/pair/start':
@@ -65,6 +69,8 @@ export function toHref(route: Route): string {
       return route.anchor ? `#${route.anchor}` : '#/'
     case 'contacts':
       return '#/app'
+    case 'rules':
+      return '#/app/rules'
     case 'pair':
       return route.mode === 'choose' ? '#/app/pair' : `#/app/pair/${route.mode}`
     case 'prove':

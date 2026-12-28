@@ -71,6 +71,10 @@ msgstr "Add Hushbind to your Home Screen: it opens like an app, works without in
 msgid "Agree on a code before the call comes"
 msgstr "Agree on a code before the call comes"
 
+#: src/features/rules/RulesPage.tsx
+msgid "All you need to remember when a call feels urgent."
+msgstr "All you need to remember when a call feels urgent."
+
 #: src/features/pair/PairDemo.tsx
 msgid "An attacker sits between the phones and swaps every message."
 msgstr "An attacker sits between the phones and swaps every message."
@@ -94,6 +98,7 @@ msgstr "Ask the other person to start pairing and send you their invite, or show
 #: src/features/check/CheckPage.tsx
 #: src/features/pair/PairPage.tsx
 #: src/features/prove/ProvePage.tsx
+#: src/features/rules/RulesPage.tsx
 msgid "Back to contacts"
 msgstr "Back to contacts"
 
@@ -289,9 +294,17 @@ msgstr "Go to the home page"
 msgid "Good catch. An attacker was in the middle: each phone paired with the attacker, not with the other phone. Nothing was saved."
 msgstr "Good catch. An attacker was in the middle: each phone paired with the attacker, not with the other phone. Nothing was saved."
 
+#: src/features/rules/RulesIntro.tsx
+msgid "Got it"
+msgstr "Got it"
+
 #: src/features/pair/PairDemo.tsx
 msgid "Got phone B’s key, worked out the shared secret and its check number. Now it reveals its own key."
 msgstr "Got phone B’s key, worked out the shared secret and its check number. Now it reveals its own key."
+
+#: src/features/rules/Rules.tsx
+msgid "Hang up and call the number you already know. A real person won’t mind."
+msgstr "Hang up and call the number you already know. A real person won’t mind."
 
 #: src/features/check/CallerCheck.tsx
 msgid "Hang up. Call {name} back on the number you know — not the one that called you."
@@ -319,9 +332,17 @@ msgstr "Hushbind can’t open inside another site"
 msgid "Hushbind is an open-source pet project in active development. The web app works on this device today; accounts and sync come next, then a phone app."
 msgstr "Hushbind is an open-source pet project in active development. The web app works on this device today; accounts and sync come next, then a phone app."
 
+#: src/features/rules/Rules.tsx
+msgid "If a caller asks for your code, hang up: scammers ask for codes to pass them on."
+msgstr "If a caller asks for your code, hang up: scammers ask for codes to pass them on."
+
 #: src/features/prove/ProvePage.tsx
 msgid "If someone calls you and asks for your code, hang up and call {name} back yourself. Scammers ask for codes to pass them on."
 msgstr "If someone calls you and asks for your code, hang up and call {name} back yourself. Scammers ask for codes to pass them on."
+
+#: src/features/rules/Rules.tsx
+msgid "In doubt? Call back."
+msgstr "In doubt? Call back."
 
 #: src/features/pair/PairDemo.tsx
 msgid "In real life you compare them out loud or on video. The same number on both phones means no one is in the middle."
@@ -687,6 +708,10 @@ msgstr "slide"
 msgid "Slide {0}: {1}"
 msgstr "Slide {0}: {1}"
 
+#: src/features/rules/Rules.tsx
+msgid "Someone calls and says it’s them? Ask for their code and check it here. Never the other way round."
+msgstr "Someone calls and says it’s them? Ask for their code and check it here. Never the other way round."
+
 #: src/features/landing/HowItWorks.tsx
 msgid "Something feels off? Ask"
 msgstr "Something feels off? Ask"
@@ -737,6 +762,10 @@ msgstr "Stop automatic slide show"
 msgid "That doesn’t look like a Hushbind pairing message. Copy all of it and try again."
 msgstr "That doesn’t look like a Hushbind pairing message. Copy all of it and try again."
 
+#: src/features/rules/Rules.tsx
+msgid "The caller proves."
+msgstr "The caller proves."
+
 #: src/features/landing/TryIt.tsx
 msgid "The caller says"
 msgstr "The caller says"
@@ -760,6 +789,11 @@ msgstr "The other person started and has an invite for you."
 #: src/features/pair/RemotePairing.tsx
 msgid "The pairing message was broken. Nothing was saved. Start again."
 msgstr "The pairing message was broken. Nothing was saved. Start again."
+
+#: src/features/rules/RulesIntro.tsx
+#: src/features/rules/RulesPage.tsx
+msgid "The three rules"
+msgstr "The three rules"
 
 #: src/features/pair/RemotePairing.tsx
 msgid "Their invite"
@@ -821,6 +855,10 @@ msgstr "This message is from another version of Hushbind. Update the app on both
 #: src/features/pair/RemotePairing.tsx
 msgid "This pairing took more than 10 minutes. Nothing was saved. Start again."
 msgstr "This pairing took more than 10 minutes. Nothing was saved. Start again."
+
+#: src/features/rules/RulesIntro.tsx
+msgid "Three rules before your first call"
+msgstr "Three rules before your first call"
 
 #: src/features/contacts/InstallTip.tsx
 msgid "Tip"
@@ -939,6 +977,10 @@ msgstr "Your code for {name}"
 #: src/features/landing/Hero.tsx
 msgid "Your code for Mom"
 msgstr "Your code for Mom"
+
+#: src/features/rules/Rules.tsx
+msgid "Your code only on a call you started."
+msgstr "Your code only on a call you started."
 
 #: src/features/pair/RemotePairing.tsx
 msgid "Your invite"
