@@ -22,6 +22,10 @@ const CONTENT_SECURITY_POLICY = [
   "object-src 'none'",
   "base-uri 'self'",
   "form-action 'self'",
+  // Trusted Types: the browser refuses strings in HTML/script sinks (innerHTML, script src,
+  // service worker URL…) unless they come from our one named policy (src/lib/trustedTypes.ts)
+  "require-trusted-types-for 'script'",
+  'trusted-types hushbind',
 ].join('; ')
 
 function contentSecurityPolicy(): Plugin {

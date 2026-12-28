@@ -42,6 +42,8 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), versions follo
 - “Something went wrong → Reload” screen instead of a blank page when a screen fails to load.
 - Two tabs stay in sync: vault writes take a Web Lock shared by all tabs, and other tabs
   refresh through a BroadcastChannel.
+- Trusted Types enforced in the CSP with a single `hushbind` policy (only our own `sw.js`);
+  e2e checks every screen for CSP violations and that a raw `innerHTML` is refused.
 
 - Stage 0 project: Vite 8, React 19 with React Compiler, TypeScript strict, Lingui, CSS Modules
   with dark and light design tokens.

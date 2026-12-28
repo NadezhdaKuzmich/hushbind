@@ -37,7 +37,10 @@ describe('registerServiceWorker', () => {
     setReadyState('complete')
     const register = installServiceWorkerApi()
     registerServiceWorker()
-    expect(register).toHaveBeenCalledWith('/hushbind/sw.js', { scope: '/hushbind/' })
+    // Resolved against the page: the Trusted Types policy returns a full URL
+    expect(register).toHaveBeenCalledWith(new URL('/hushbind/sw.js', document.baseURI).href, {
+      scope: '/hushbind/',
+    })
   })
 
   it('waits for load while the page is still loading', () => {

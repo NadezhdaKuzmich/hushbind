@@ -96,6 +96,8 @@ same crypto code will move to the native app unchanged.
   the app from rendering inside another page. See [SECURITY.md](SECURITY.md).
 - The QR decoder is pure JS (jsQR), so the CSP needs no `wasm-unsafe-eval`; whatever it reads
   still goes through the strict `HB1.…` parser.
+- Trusted Types are enforced: HTML and script sinks accept only values from one small policy,
+  so an XSS needs a bug in that policy, not anywhere in the code or its dependencies.
 - The demo secrets in `src/features/landing/demoKeys.ts` are **public on purpose**.
 - `npm audit --omit=dev --audit-level=high` runs in CI. Dev-only advisories (for example
   inside lint tooling) don’t ship to users and are reviewed rather than blocking.
