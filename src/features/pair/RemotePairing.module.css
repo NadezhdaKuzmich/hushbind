@@ -12,16 +12,6 @@
   line-height: 1.6;
 }
 
-.stepper {
-  margin: 0;
-  font-family: var(--font-mono);
-  font-size: 13px;
-  font-weight: 600;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--color-accent);
-}
-
 .heading {
   margin: 0;
   font-size: 22px;
