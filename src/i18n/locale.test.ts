@@ -7,6 +7,12 @@ describe('detectLocale', () => {
 
   it('matches a device language by its base tag', () => {
     expect(detectLocale(null, ['en-GB', 'pl-PL'])).toBe('en')
+    expect(detectLocale(null, ['uk-UA', 'en-US'])).toBe('uk')
+  })
+
+  it('takes the first supported language in the device order', () => {
+    expect(detectLocale(null, ['pl-PL', 'uk', 'en'])).toBe('uk')
+    expect(detectLocale(null, ['en-US', 'uk-UA'])).toBe('en')
   })
 
   it('skips unsupported languages', () => {

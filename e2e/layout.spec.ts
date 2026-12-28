@@ -13,21 +13,24 @@ const PATHS = [
   '/#/nope',
 ]
 
-test.describe('320px phone', () => {
-  // The narrowest phones still in use: iPhone SE (1st gen), small Androids
-  test.use({ viewport: { width: 320, height: 640 } })
+// Ukrainian words are longer: both languages on the narrowest screen
+for (const locale of ['en-US', 'uk-UA']) {
+  test.describe(`320px phone, ${locale}`, () => {
+    // The narrowest phones still in use: iPhone SE (1st gen), small Androids
+    test.use({ viewport: { width: 320, height: 640 }, locale })
 
-  test('no screen scrolls sideways', async ({ page }) => {
-    for (const path of PATHS) {
-      await page.goto(path)
-      await expect(page.getByRole('heading', { level: 1 })).toBeVisible()
-      const overflow = await page.evaluate(
-        () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
-      )
-      expect(overflow, path).toBeLessThanOrEqual(0)
-    }
+    test('no screen scrolls sideways', async ({ page }) => {
+      for (const path of PATHS) {
+        await page.goto(path)
+        await expect(page.getByRole('heading', { level: 1 })).toBeVisible()
+        const overflow = await page.evaluate(
+          () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
+        )
+        expect(overflow, path).toBeLessThanOrEqual(0)
+      }
+    })
   })
-})
+}
 
 test('the code stays inside its box, narrow and wide', async ({ page }) => {
   await pairOnThisDevice(page)

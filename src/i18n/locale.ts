@@ -1,7 +1,10 @@
 import { i18n, type Messages } from '@lingui/core'
 
-/** Locales with a translation catalog. Adding one = one catalog file, no code changes. */
-export const SUPPORTED_LOCALES = ['en'] as const
+/**
+ * Locales with a translation catalog. Adding one: here, `locales` in lingui.config.ts and a
+ * loader below.
+ */
+export const SUPPORTED_LOCALES = ['en', 'uk'] as const
 
 export type Locale = (typeof SUPPORTED_LOCALES)[number]
 
@@ -27,6 +30,8 @@ export function detectLocale(saved: string | null, deviceLanguages: readonly str
 
 const catalogs: Record<Locale, () => Promise<{ messages: Messages }>> = {
   en: () => import('./locales/en/messages.po'),
+  // Its own chunk: English visitors never download it
+  uk: () => import('./locales/uk/messages.po'),
 }
 
 /** Loads a compiled catalog and makes it active for the whole app. */
@@ -34,6 +39,7 @@ export async function activateLocale(locale: Locale): Promise<void> {
   const { messages } = await catalogs[locale]()
   i18n.load(locale, messages)
   i18n.activate(locale)
+  // Screen readers pick the voice from <html lang>
   document.documentElement.lang = locale
 }
 

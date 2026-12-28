@@ -68,7 +68,8 @@ function serviceWorker(): Plugin {
 export default defineConfig({
   base: resolveBase(),
   plugins: [
-    lingui({ macroTransform: true }),
+    // A message without a translation fails the build instead of showing its id in production
+    lingui({ macroTransform: true, failOnMissing: true }),
     babel({ presets: [reactCompilerPreset()] }),
     react(),
     contentSecurityPolicy(),

@@ -50,6 +50,9 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), versions follo
 - The three rules (T5): shown above the contacts on the first visit, then a link to their own
   screen (`#/app/rules`); “seen” is kept in `localStorage`, and blocked storage just shows them
   again.
+- Ukrainian, picked from the device language (`navigator.languages`); its catalog downloads only
+  for Ukrainian visitors, and `<html lang>` follows. A message without a translation fails the
+  build (`failOnMissing`). E2E checks the 320px layout in both languages.
 
 - Stage 0 project: Vite 8, React 19 with React Compiler, TypeScript strict, Lingui, CSS Modules
   with dark and light design tokens.
