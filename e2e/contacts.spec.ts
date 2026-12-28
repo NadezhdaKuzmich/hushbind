@@ -1,5 +1,6 @@
 import AxeBuilder from '@axe-core/playwright'
 import { expect, test } from '@playwright/test'
+import { pairOnThisDevice } from './support/pairDemo.ts'
 
 test.describe('contacts', () => {
   test('opens the on-device vault and shows the empty state', async ({ page }) => {
@@ -33,14 +34,7 @@ test.describe('contacts', () => {
   test('pair on this device, then a code from one contact checks out on the other', async ({
     page,
   }) => {
-    await page.goto('/#/app/pair/demo')
-    await page.getByRole('button', { name: 'Start' }).click()
-    await page.getByRole('button', { name: 'Send to phone B' }).click()
-    await page.getByRole('button', { name: 'Send to phone A' }).click()
-    await page.getByRole('button', { name: 'Send to phone B' }).click()
-    await page.getByRole('button', { name: 'They match' }).click()
-    await page.getByRole('button', { name: 'Save both contacts' }).click()
-    await expect(page.getByRole('heading', { name: 'Saved two demo contacts' })).toBeVisible()
+    await pairOnThisDevice(page)
 
     // Phone A's code for phone B…
     await page.goto('/#/app')
@@ -64,13 +58,7 @@ test.describe('contacts', () => {
     await tabB.goto('/#/app')
     await expect(tabB.getByText(/No contacts yet/)).toBeVisible()
 
-    await tabA.goto('/#/app/pair/demo')
-    await tabA.getByRole('button', { name: 'Start' }).click()
-    await tabA.getByRole('button', { name: 'Send to phone B' }).click()
-    await tabA.getByRole('button', { name: 'Send to phone A' }).click()
-    await tabA.getByRole('button', { name: 'Send to phone B' }).click()
-    await tabA.getByRole('button', { name: 'They match' }).click()
-    await tabA.getByRole('button', { name: 'Save both contacts' }).click()
+    await pairOnThisDevice(tabA)
 
     // Tab B shows both contacts without a reload
     await expect(tabB.getByText('Demo phone B', { exact: true })).toBeVisible()

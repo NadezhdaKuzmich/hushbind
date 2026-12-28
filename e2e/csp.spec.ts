@@ -1,4 +1,5 @@
 import { expect, test, type Page } from '@playwright/test'
+import { pairOnThisDevice } from './support/pairDemo.ts'
 
 /**
  * Collects every CSP violation (Trusted Types included) the page reports. A strict CSP is only
@@ -32,13 +33,7 @@ test('no CSP or Trusted Types violations across the app', async ({ page }) => {
     await navigator.serviceWorker.ready
   })
 
-  await page.goto('/#/app/pair/demo')
-  await page.getByRole('button', { name: 'Start' }).click()
-  await page.getByRole('button', { name: 'Send to phone B' }).click()
-  await page.getByRole('button', { name: 'Send to phone A' }).click()
-  await page.getByRole('button', { name: 'Send to phone B' }).click()
-  await page.getByRole('button', { name: 'They match' }).click()
-  await page.getByRole('button', { name: 'Save both contacts' }).click()
+  await pairOnThisDevice(page)
 
   await page.goto('/#/app')
   await page.getByRole('link', { name: 'My code for Demo phone B' }).click()

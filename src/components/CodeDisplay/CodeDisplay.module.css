@@ -1,8 +1,18 @@
 .display {
+  /* Digits sized from this box, not the screen: it sits in boxes of different widths */
+  container-type: inline-size;
+  /* A size container ignores its content: without a width from outside it shrinks to padding */
+  width: 100%;
+  --gap: var(--space-4);
+  --timer-size: 48px;
+  /* Six digits and a space measure 4.76em: the em that fits next to the timer.
+     Used in .code, so 100cqi is this box's width */
+  --fit: calc((100cqi - var(--gap) - var(--timer-size)) / 4.8);
+
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: var(--space-4);
+  gap: var(--gap);
   padding: var(--space-4) var(--space-5);
   border: 1px solid var(--color-accent-border);
   border-radius: var(--radius-lg);
@@ -11,7 +21,7 @@
 
 .code {
   font-family: var(--font-mono);
-  font-size: 32px;
+  font-size: clamp(24px, var(--fit), 32px);
   font-weight: 700;
   letter-spacing: 0.08em;
   font-variant-numeric: tabular-nums;
@@ -20,7 +30,7 @@
 }
 
 .lg .code {
-  font-size: clamp(36px, 6vw, 48px);
+  font-size: clamp(24px, var(--fit), 48px);
 }
 
 .timer {
@@ -28,8 +38,8 @@
   display: grid;
   flex-shrink: 0;
   place-items: center;
-  width: 48px;
-  height: 48px;
+  width: var(--timer-size);
+  height: var(--timer-size);
 }
 
 .ring {

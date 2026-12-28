@@ -74,3 +74,7 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), versions follo
 - Flaky accessibility test on live screens: axe now runs inside `act`.
 - Opening a brand-new vault in two tabs at once could create two keys and make the first tab’s
   data unreadable; the key is now created with an atomic `add`.
+- On 320–347px phones the landing page scrolled sideways: the code display sized its digits
+  from the screen and pushed a `1fr` grid column wider than the screen. The digits now fit their
+  own box (container query); E2E checks every screen at 320px and that the code stays inside its
+  box at 320px and 1280px.
