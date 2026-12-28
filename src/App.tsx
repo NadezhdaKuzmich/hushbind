@@ -4,7 +4,7 @@ import { lazy, Suspense } from 'react'
 import { ErrorBoundary } from './components/ErrorBoundary'
 import { LandingPage } from './features/landing'
 import { NotFoundPage } from './features/not-found'
-import { AppCrash, PageLoading, SiteFooter, SiteHeader } from './layout'
+import { AppCrash, ClockWarning, PageLoading, SiteFooter, SiteHeader } from './layout'
 import { MAIN_ID, parseRoute, toHref, useHash, useNavigationFocus, type Route } from './router'
 
 // App screens load on demand: landing visitors don't download IndexedDB and pairing code
@@ -57,6 +57,7 @@ export function App() {
     <I18nProvider i18n={i18n}>
       <SiteHeader />
       <main id={MAIN_ID} tabIndex={-1}>
+        <ClockWarning />
         <ErrorBoundary key={screenKey} fallback={() => <AppCrash />}>
           <Suspense fallback={<PageLoading />}>
             <Screen route={route} />

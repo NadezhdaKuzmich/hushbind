@@ -44,6 +44,9 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), versions follo
   refresh through a BroadcastChannel.
 - Trusted Types enforced in the CSP with a single `hushbind` policy (only our own `sw.js`);
   e2e checks every screen for CSP violations and that a raw `innerHTML` is refused.
+- Clock check (T7): once per visit, online only, a `HEAD` to our own site compares its `Date`
+  with this device’s clock; 30 s or more off shows “turn on automatic date and time”.
+- Unit tests can’t reach the network: `fetch` is stubbed to fail unless a test passes its own.
 
 - Stage 0 project: Vite 8, React 19 with React Compiler, TypeScript strict, Lingui, CSS Modules
   with dark and light design tokens.

@@ -30,9 +30,17 @@ msgstr "{0} of {1}: {2}"
 msgid "{minutes, plural, one {Checking is paused for # minute.} other {Checking is paused for # minutes.}}"
 msgstr "{minutes, plural, one {Checking is paused for # minute.} other {Checking is paused for # minutes.}}"
 
+#: src/layout/ClockWarning.tsx
+msgid "{minutes, plural, one {This phone’s clock is off by # minute.} other {This phone’s clock is off by # minutes.}}"
+msgstr "{minutes, plural, one {This phone’s clock is off by # minute.} other {This phone’s clock is off by # minutes.}}"
+
 #: src/features/contacts/ContactList.tsx
 msgid "{name} removed."
 msgstr "{name} removed."
+
+#: src/layout/ClockWarning.tsx
+msgid "{seconds, plural, one {This phone’s clock is off by # second.} other {This phone’s clock is off by # seconds.}}"
+msgstr "{seconds, plural, one {This phone’s clock is off by # second.} other {This phone’s clock is off by # seconds.}}"
 
 #: src/features/landing/LiveCode.tsx
 #: src/features/prove/ProvePage.tsx
@@ -189,6 +197,10 @@ msgstr "Codes differ. Hang up and call back on the number you know."
 #: src/features/landing/TryIt.tsx
 msgid "Codes match. It’s really them."
 msgstr "Codes match. It’s really them."
+
+#: src/layout/ClockWarning.tsx
+msgid "Codes won’t match: turn on automatic date and time in Settings."
+msgstr "Codes won’t match: turn on automatic date and time in Settings."
 
 #: src/features/pair/PairDemo.tsx
 msgid "Commitment"

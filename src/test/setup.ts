@@ -43,6 +43,18 @@ Object.defineProperty(HTMLMediaElement.prototype, 'play', {
   value: () => Promise.resolve(),
 })
 
+// No unit test reaches the network: one that needs an answer passes its own fetch
+beforeEach(() => {
+  vi.stubGlobal(
+    'fetch',
+    vi.fn<typeof fetch>(() => Promise.reject(new TypeError('No network in unit tests'))),
+  )
+})
+
+afterEach(() => {
+  vi.unstubAllGlobals()
+})
+
 /** The scroll mocks, so tests assert on them without pulling methods off objects. */
 export const scrollMocks = { scrollIntoView, scrollTo }
 

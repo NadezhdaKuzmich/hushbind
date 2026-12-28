@@ -1,5 +1,6 @@
 export { AppCrash } from './AppCrash'
 export { AppPage } from './AppPage'
+export { ClockWarning } from './ClockWarning'
 export type { AppPageProps } from './AppPage'
 export { PageLoading } from './PageLoading'
 export { SiteFooter } from './SiteFooter'

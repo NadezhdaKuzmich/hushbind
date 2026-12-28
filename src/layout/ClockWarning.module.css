@@ -1,0 +1,11 @@
+.warning {
+  /* Lines up with the screen text: AppPage's 720px column minus its side padding */
+  width: min(100% - 2 * var(--space-5), 720px - 2 * var(--space-5));
+  margin: var(--space-4) auto 0;
+  padding: var(--space-3) var(--space-4);
+  border: 1px solid var(--color-warning-border);
+  border-radius: var(--radius-md);
+  background: var(--color-warning-soft);
+  color: var(--color-warning-text);
+  line-height: 1.5;
+}
