@@ -46,6 +46,11 @@ button {
   outline-offset: 3px;
 }
 
+/* Only code focuses <main> (new screen, skip link): it's not a control, a page-wide ring is noise */
+main:focus {
+  outline: none;
+}
+
 /* Hidden from sight, still read by screen readers */
 .visually-hidden {
   position: absolute;

@@ -14,6 +14,16 @@ test.describe('routing', () => {
     await expect(page.getByRole('heading', { level: 1, name: /voice/i })).toBeVisible()
   })
 
+  test('a new screen takes focus without a ring around the whole page', async ({ page }) => {
+    await page.goto('/#/app')
+    await expect(page.getByRole('heading', { level: 1, name: 'My contacts' })).toBeVisible()
+    // Enter, not a click: after a key press the browser shows focus rings (:focus-visible)
+    await page.getByRole('link', { name: 'Pair with someone' }).press('Enter')
+    const main = page.getByRole('main')
+    await expect(main).toBeFocused()
+    await expect(main).toHaveCSS('outline-style', 'none')
+  })
+
   test('header link from an app screen scrolls to the landing section', async ({
     page,
     isMobile,

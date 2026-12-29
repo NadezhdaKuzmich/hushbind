@@ -3,10 +3,11 @@
   flex-direction: column;
   align-items: flex-start;
   gap: var(--space-5);
-  max-width: 720px;
+  max-width: var(--app-column);
   min-height: 60vh;
   margin: 0 auto;
-  padding: var(--space-18) var(--space-5) var(--space-22);
+  /* Less air above the content on phones: the screen starts closer to the header */
+  padding: clamp(var(--space-10), 8vw, var(--space-18)) var(--space-5) var(--space-22);
 }
 
 .back {

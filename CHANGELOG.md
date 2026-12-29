@@ -71,6 +71,9 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), versions follo
 - Threat model reviewed for stage 1 (T7, T8, T9, T13 updated; T13 marked partial honestly).
 - App screens: the way back is a link above the title (“← Back to contacts”, “← Other ways to
   pair”); the bottom of a screen keeps only its own actions.
+- App screens start closer to the header on phones.
+- “Pair with someone” on wide screens: one row per way in, the button on the right (no more
+  buttons wrapping onto two lines).
 
 ### Fixed
 
@@ -83,3 +86,7 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), versions follo
   from the screen and pushed a `1fr` grid column wider than the screen. The digits now fit their
   own box (container query); E2E checks every screen at 320px and that the code stays inside its
   box at 320px and 1280px.
+- A line across the page after moving to another screen with the keyboard: it was the focus ring
+  of the whole `<main>`.
+- Pairing messages to copy show in full instead of cutting the last line in half (where the
+  browser supports `field-sizing`).

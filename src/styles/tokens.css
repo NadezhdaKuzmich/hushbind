@@ -46,6 +46,8 @@
   --space-22: 88px;
 
   --container: 1160px;
+  /* App screens: one readable column */
+  --app-column: 720px;
   --touch-target: 48px;
 
   --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);

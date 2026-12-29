@@ -47,7 +47,7 @@ export function MessageOut({ label, message }: MessageOutProps) {
       <textarea
         aria-labelledby={labelId}
         aria-describedby={hintId}
-        className={styles.message}
+        className={[styles.message, styles.messageOut].join(' ')}
         value={message}
         readOnly
         rows={3}
