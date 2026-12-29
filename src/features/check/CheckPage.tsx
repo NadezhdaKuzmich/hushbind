@@ -1,5 +1,4 @@
-import { Trans, useLingui } from '@lingui/react/macro'
-import { ButtonLink } from '../../components/Button'
+import { useLingui } from '@lingui/react/macro'
 import { AppPage } from '../../layout'
 import { toHref } from '../../router'
 import { MissingContact, usePair, VaultBoundary } from '../pairs'
@@ -16,13 +15,10 @@ function CheckContent({ pairId }: { pairId: string }) {
 export function CheckPage({ pairId }: { pairId: string }) {
   const { t } = useLingui()
   return (
-    <AppPage title={t`Check a caller`}>
+    <AppPage title={t`Check a caller`} back={{ href: contactsHref, label: t`Back to contacts` }}>
       <VaultBoundary>
         <CheckContent pairId={pairId} />
       </VaultBoundary>
-      <ButtonLink href={contactsHref} variant="secondary">
-        <Trans>Back to contacts</Trans>
-      </ButtonLink>
     </AppPage>
   )
 }

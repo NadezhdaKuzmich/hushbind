@@ -62,14 +62,11 @@ export function PairPage({ mode }: { mode: PairMode }) {
       : { href: toHref({ name: 'pair', mode: 'choose' }), label: t`Other ways to pair` }
 
   return (
-    <AppPage title={titles[mode]}>
+    <AppPage title={titles[mode]} back={back}>
       {mode === 'choose' && <PairChooser />}
       {mode === 'start' && <RemotePairing key="start" side="initiator" />}
       {mode === 'join' && <RemotePairing key="join" side="responder" />}
       {mode === 'demo' && <PairDemo />}
-      <ButtonLink href={back.href} variant="secondary">
-        {back.label}
-      </ButtonLink>
     </AppPage>
   )
 }

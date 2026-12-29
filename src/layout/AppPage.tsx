@@ -7,6 +7,8 @@ export interface AppPageProps {
   title: string
   /** One or two sentences under the title. */
   lead?: ReactNode
+  /** The way back, above the title. The bottom stays for the screen's own buttons. */
+  back?: { href: string; label: string }
   children?: ReactNode
 }
 
@@ -16,10 +18,17 @@ export interface AppPageProps {
  *
  * @example <AppPage title={t`My contacts`}>…</AppPage>
  */
-export function AppPage({ title, lead, children }: AppPageProps) {
+export function AppPage({ title, lead, back, children }: AppPageProps) {
   useDocumentTitle(title)
   return (
     <div className={styles.page}>
+      {back && (
+        <a className={styles.back} href={back.href}>
+          {/* The arrow is decoration: the link's name is the label alone */}
+          <span aria-hidden="true">←</span>
+          {back.label}
+        </a>
+      )}
       <h1 className={styles.title}>{title}</h1>
       {lead && <p className={styles.lead}>{lead}</p>}
       {children}

@@ -1,5 +1,4 @@
 import { Trans, useLingui } from '@lingui/react/macro'
-import { ButtonLink } from '../../components/Button'
 import { AppPage } from '../../layout'
 import { toHref } from '../../router'
 import { Rules } from './Rules'
@@ -10,12 +9,10 @@ export function RulesPage() {
   return (
     <AppPage
       title={t`The three rules`}
+      back={{ href: toHref({ name: 'contacts' }), label: t`Back to contacts` }}
       lead={<Trans>All you need to remember when a call feels urgent.</Trans>}
     >
       <Rules />
-      <ButtonLink href={toHref({ name: 'contacts' })} variant="secondary">
-        <Trans>Back to contacts</Trans>
-      </ButtonLink>
     </AppPage>
   )
 }

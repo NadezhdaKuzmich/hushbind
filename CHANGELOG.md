@@ -69,6 +69,8 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), versions follo
 
 - Landing and README describe the real status: the web app works on this device today.
 - Threat model reviewed for stage 1 (T7, T8, T9, T13 updated; T13 marked partial honestly).
+- App screens: the way back is a link above the title (“← Back to contacts”, “← Other ways to
+  pair”); the bottom of a screen keeps only its own actions.
 
 ### Fixed
 

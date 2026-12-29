@@ -9,6 +9,24 @@
   padding: var(--space-18) var(--space-5) var(--space-22);
 }
 
+.back {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  /* 24px is the smallest touch target WCAG 2.2 allows */
+  min-height: var(--space-6);
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--color-text-muted);
+  text-decoration: none;
+}
+
+.back:hover {
+  color: var(--color-text);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
 .title {
   margin: 0;
   font-size: clamp(30px, 5vw, 44px);

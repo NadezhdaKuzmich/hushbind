@@ -1,6 +1,5 @@
 import { Plural, Trans, useLingui } from '@lingui/react/macro'
 import { use, useId } from 'react'
-import { ButtonLink } from '../../components/Button'
 import { CodeDisplay } from '../../components/CodeDisplay'
 import { useTotpCode } from '../../hooks/useTotpCode'
 import { useWakeLock } from '../../hooks/useWakeLock'
@@ -63,13 +62,10 @@ function ProveContent({ pairId }: { pairId: string }) {
 export function ProvePage({ pairId }: { pairId: string }) {
   const { t } = useLingui()
   return (
-    <AppPage title={t`Your code`}>
+    <AppPage title={t`Your code`} back={{ href: contactsHref, label: t`Back to contacts` }}>
       <VaultBoundary>
         <ProveContent pairId={pairId} />
       </VaultBoundary>
-      <ButtonLink href={contactsHref} variant="secondary">
-        <Trans>Back to contacts</Trans>
-      </ButtonLink>
     </AppPage>
   )
 }
