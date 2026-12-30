@@ -35,6 +35,15 @@ test.describe('landing', () => {
     )
   })
 
+  test('carousel timer waits off screen and runs once it is in view', async ({ page }) => {
+    await page.goto('/')
+    const bar = page.getByRole('button', { name: 'Slide 1: Pair once' }).locator('[data-timer]')
+    // First screen: the carousel is further down, so its first step must not run away
+    await expect(bar).toHaveAttribute('data-timer', 'held')
+    await page.getByRole('region', { name: 'How Hushbind works' }).scrollIntoViewIfNeeded()
+    await expect(bar).toHaveAttribute('data-timer', 'running')
+  })
+
   test('carousel does not auto-rotate with reduced motion', async ({ page }) => {
     await page.emulateMedia({ reducedMotion: 'reduce' })
     await page.goto('/#how')

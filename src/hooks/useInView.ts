@@ -1,31 +1,28 @@
 import { useEffect, useRef, useState } from 'react'
 
 /**
- * True once the element has scrolled into view; stays true (reveal happens once).
- * Without IntersectionObserver (old browsers, jsdom) content is shown at once —
- * an animation must never be the reason content is missing.
+ * True while at least `threshold` of the element is on screen.
+ * Without IntersectionObserver (old browsers, jsdom) it stays true: a missing observer
+ * must never stop something from working.
  */
-export function useInView<T extends Element>(rootMargin = '0px 0px -10% 0px') {
+export function useInView<T extends Element>(threshold = 0.25) {
   const ref = useRef<T>(null)
-  const [inView, setInView] = useState(() => typeof IntersectionObserver === 'undefined')
+  const [inView, setInView] = useState(true)
 
   useEffect(() => {
     const node = ref.current
-    if (!node || inView) return
+    if (!node || typeof IntersectionObserver === 'undefined') return
     const observer = new IntersectionObserver(
-      (entries) => {
-        if (entries.some((entry) => entry.isIntersecting)) {
-          setInView(true)
-          observer.disconnect()
-        }
+      ([entry]) => {
+        if (entry) setInView(entry.isIntersecting)
       },
-      { rootMargin },
+      { threshold },
     )
     observer.observe(node)
     return () => {
       observer.disconnect()
     }
-  }, [inView, rootMargin])
+  }, [threshold])
 
   return { ref, inView }
 }

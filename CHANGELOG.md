@@ -74,6 +74,8 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), versions follo
 - App screens start closer to the header on phones.
 - “Pair with someone” on wide screens: one row per way in, the button on the right (no more
   buttons wrapping onto two lines).
+- Landing: no fade-in on scroll. Motion stays only where something changes (the carousel, the
+  live codes).
 
 ### Fixed
 
@@ -90,3 +92,6 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), versions follo
   of the whole `<main>`.
 - Pairing messages to copy show in full instead of cutting the last line in half (where the
   browser supports `field-sizing`).
+- “How it works” carousel: the step timer is the bar’s own animation, so the bar and the slide
+  change stay in step. It holds while the carousel is off screen, under the pointer or in focus,
+  starts fresh after a click on a bar, and Pause works from the first step.

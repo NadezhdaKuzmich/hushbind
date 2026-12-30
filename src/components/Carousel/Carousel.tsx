@@ -1,5 +1,6 @@
 import { useLingui } from '@lingui/react/macro'
-import { useEffect, useId, useRef, useState, type CSSProperties, type ReactNode } from 'react'
+import { useId, useRef, useState, type CSSProperties, type ReactNode } from 'react'
+import { useInView } from '../../hooks/useInView'
 import { usePrefersReducedMotion } from '../../hooks/usePrefersReducedMotion'
 import { Icon } from '../Icon'
 import styles from './Carousel.module.css'
@@ -26,8 +27,10 @@ const SWIPE_THRESHOLD = 50
 
 /**
  * Auto-rotating carousel per the WAI-ARIA APG pattern.
+ * - The progress bar is the timer: the slide changes when its bar fills up (animationend).
  * - Pause button comes first and is always visible (WCAG 2.2.2 Pause, Stop, Hide).
- * - Rotation pauses on hover and keyboard focus; it never starts with reduced motion.
+ * - Hover, keyboard focus and scrolling out of view hold the bar where it is; it goes on
+ *   from there, never from zero. It never starts with reduced motion.
  * - While rotating the region is `aria-live="off"`; when stopped it is `polite`,
  *   so manual changes are announced but automatic ones are not.
  * - Hidden slides are `inert`: links inside them can't be tabbed to.
@@ -40,28 +43,22 @@ export function Carousel({ slides, label, interval = 6000, autoPlay = true }: Ca
   const id = useId()
   const reducedMotion = usePrefersReducedMotion()
   const [index, setIndex] = useState(0)
+  // Once started, the bar stays a timer: pausing freezes it instead of filling it up
+  const [timerOn, setTimerOn] = useState(autoPlay)
   const [userPaused, setUserPaused] = useState(!autoPlay)
   const [hovered, setHovered] = useState(false)
   const [focused, setFocused] = useState(false)
+  const { ref: regionRef, inView } = useInView<HTMLElement>()
   const swipeStartX = useRef<number | null>(null)
 
   const count = slides.length
-  const playing = !userPaused && !reducedMotion
-  const rotating = playing && !hovered && !focused
+  const timed = timerOn && !reducedMotion && count > 1
+  const playing = timed && !userPaused
+  const rotating = playing && !hovered && !focused && inView
 
   const goTo = (next: number) => {
     setIndex(((next % count) + count) % count)
   }
-
-  useEffect(() => {
-    if (!rotating || count < 2) return
-    const timer = window.setTimeout(() => {
-      setIndex((current) => (current + 1) % count)
-    }, interval)
-    return () => {
-      window.clearTimeout(timer)
-    }
-  }, [rotating, index, interval, count])
 
   const style = { '--carousel-interval': `${String(interval)}ms` } as CSSProperties
 
@@ -69,6 +66,7 @@ export function Carousel({ slides, label, interval = 6000, autoPlay = true }: Ca
     // Hover/focus only pause rotation (APG); they are not user actions on the region
     // eslint-disable-next-line jsx-a11y/no-noninteractive-element-interactions
     <section
+      ref={regionRef}
       aria-roledescription={t`carousel`}
       aria-label={label}
       className={styles.carousel}
@@ -93,6 +91,7 @@ export function Carousel({ slides, label, interval = 6000, autoPlay = true }: Ca
             className={styles.control}
             aria-label={playing ? t`Stop automatic slide show` : t`Start automatic slide show`}
             onClick={() => {
+              setTimerOn(true)
               setUserPaused(playing)
             }}
           >
@@ -112,7 +111,13 @@ export function Carousel({ slides, label, interval = 6000, autoPlay = true }: Ca
                 goTo(i)
               }}
             >
-              <span className={styles.dotFill} data-running={rotating && i === index} />
+              <span
+                className={styles.dotFill}
+                data-timer={timed && i === index ? (rotating ? 'running' : 'held') : undefined}
+                onAnimationEnd={() => {
+                  goTo(index + 1)
+                }}
+              />
             </button>
           ))}
         </div>

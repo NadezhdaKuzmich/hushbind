@@ -83,8 +83,13 @@
   transform: scaleX(1);
 }
 
-.dot[aria-current='true'] .dotFill[data-running='true'] {
+/* The bar is the timer. Held (hover, focus, off screen, paused): frozen where it is */
+.dotFill[data-timer] {
   animation: fill var(--carousel-interval) linear;
+}
+
+.dotFill[data-timer='held'] {
+  animation-play-state: paused;
 }
 
 .arrows {
