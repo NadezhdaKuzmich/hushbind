@@ -67,6 +67,8 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), versions follo
 - E2E: no text ends with a lone word on its last line at 320px, in English and Ukrainian.
 - Tests: the pairing page (three ways in, Back for each mode); E2E: the footer sits at the bottom of
   a short screen.
+- CI: E2E in Safari’s engine (WebKit, iPhone 15 profile) as its own job. It doesn’t block the
+  deploy until its first runs are green; locally it runs with `WEBKIT=1`.
 - “Open-source licenses” in the footer: the build writes `licenses.txt` with the licence of every
   bundled package (fonts under OFL, jsQR under Apache-2.0, the rest MIT/ISC).
 - `npm run icons` regenerates the app icons from the logo.

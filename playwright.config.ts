@@ -23,6 +23,8 @@ export default defineConfig({
   projects: [
     { name: 'desktop', use: { ...devices['Desktop Chrome'] } },
     { name: 'mobile', use: { ...devices['Pixel 7'] } },
+    // Safari's engine, as on an iPhone. Opt-in (WEBKIT=1): it needs its own browser download
+    ...(process.env.WEBKIT ? [{ name: 'iphone', use: { ...devices['iPhone 15'] } }] : []),
   ],
   webServer: {
     command: `npm run build && npm run preview -- --port ${String(PORT)} --strictPort`,

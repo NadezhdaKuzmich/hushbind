@@ -1,4 +1,4 @@
-# Pipeline: verify → e2e → deploy. Pages deploys only from main.
+# Pipeline: verify → e2e → deploy. Pages deploys only from main. e2e-webkit runs alongside, not blocking.
 # Docs: https://docs.github.com/actions · https://docs.github.com/pages
 
 name: CI
@@ -59,6 +59,32 @@ jobs:
         if: ${{ !cancelled() }}
         with:
           name: playwright-report
+          path: playwright-report/
+          retention-days: 7
+
+  # Safari's engine (iPhone). Doesn't block the deploy yet: the first runs show what differs
+  e2e-webkit:
+    needs: verify
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    continue-on-error: true
+    env:
+      WEBKIT: '1'
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v5
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps webkit
+      - run: npx playwright test --project=iphone
+      - uses: actions/upload-artifact@v4
+        if: ${{ !cancelled() }}
+        with:
+          name: playwright-report-webkit
           path: playwright-report/
           retention-days: 7
 
