@@ -89,3 +89,15 @@ test('the code stays inside its box, narrow and wide', async ({ page }) => {
     expect(inner.x + inner.width, `${String(width)}px`).toBeLessThanOrEqual(outer.x + outer.width)
   }
 })
+
+test('the footer sits at the bottom of a short screen, so it has nowhere to jump', async ({
+  page,
+}) => {
+  await page.goto('/#/app')
+  await expect(page.getByRole('heading', { level: 1 })).toBeVisible()
+  const { footerBottom, viewport } = await page.evaluate(() => ({
+    footerBottom: document.querySelector('footer')?.getBoundingClientRect().bottom ?? 0,
+    viewport: window.innerHeight,
+  }))
+  expect(footerBottom).toBeGreaterThanOrEqual(viewport - 1)
+})

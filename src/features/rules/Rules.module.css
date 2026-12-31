@@ -36,5 +36,9 @@
 }
 
 .link {
+  display: inline-flex;
+  align-items: center;
+  /* On its own line, not inside a sentence: it needs the 24px target (WCAG 2.5.8) */
+  min-height: var(--space-6);
   font-weight: 500;
 }

@@ -65,6 +65,8 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), versions follo
   WCAG checks in both themes.
 - GitHub Actions: lint, type-check, coverage, audit, E2E, GitHub Pages deploy. Renovate config.
 - E2E: no text ends with a lone word on its last line at 320px, in English and Ukrainian.
+- Tests: the pairing page (three ways in, Back for each mode); E2E: the footer sits at the bottom of
+  a short screen.
 - “Open-source licenses” in the footer: the build writes `licenses.txt` with the licence of every
   bundled package (fonts under OFL, jsQR under Apache-2.0, the rest MIT/ISC).
 - `npm run icons` regenerates the app icons from the logo.
@@ -129,5 +131,8 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), versions follo
 - “How it works” carousel: the step timer is the bar’s own animation, so the bar and the slide
   change stay in step. It holds while the carousel is off screen, under the pointer or in focus,
   starts fresh after a click on a bar, and Pause works from the first step.
+- The footer no longer jumps down while an app screen loads (Lighthouse layout shift 0.115 → 0
+  on a phone): the page is at least one screen tall and the content area takes the rest.
+- “The three rules” link on Contacts has a 24px tap target (WCAG 2.5.8).
 - Carousel arrows, bars and swipes stop the slide show: the icon turns to Start and the chosen
   slide’s bar is lit in full (it used to stay empty, frozen at zero, while the icon said playing).
