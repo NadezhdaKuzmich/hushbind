@@ -59,6 +59,7 @@ export function ContactItem({ pair, onRemoved }: ContactItemProps) {
           <div className={styles.group}>
             <ButtonLink
               href={toHref({ name: 'prove', pairId: pair.id })}
+              variant="secondary"
               aria-label={t`My code for ${name}`}
             >
               <Trans>My code</Trans>

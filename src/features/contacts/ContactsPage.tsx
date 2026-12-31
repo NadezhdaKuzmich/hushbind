@@ -5,7 +5,6 @@ import { toHref } from '../../router'
 import { VaultBoundary } from '../pairs'
 import { RulesIntro } from '../rules'
 import { ContactList } from './ContactList'
-import { InstallTip } from './InstallTip'
 
 /** Home screen of the app: people you are paired with. */
 export function ContactsPage() {
@@ -27,7 +26,6 @@ export function ContactsPage() {
       <VaultBoundary>
         <ContactList />
       </VaultBoundary>
-      <InstallTip />
     </AppPage>
   )
 }

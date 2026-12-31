@@ -1,6 +1,37 @@
 import { expect, test } from '@playwright/test'
 import { pairOnThisDevice } from './support/pairDemo.ts'
 
+/**
+ * Texts whose last line is a single word, as "…two words / lone". Runs in the page.
+ * Two-word texts are left out: one word per line is all they can do on a narrow screen.
+ */
+function findLoneWords() {
+  const found: string[] = []
+  for (const el of document.querySelectorAll('h1, h2, h3, p, li, label')) {
+    if (el.closest('[aria-hidden="true"], .visually-hidden, [inert], button, a')) continue
+    const words: { text: string; top: number }[] = []
+    const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT)
+    for (let node = walker.nextNode(); node; node = walker.nextNode()) {
+      const text = node.textContent ?? ''
+      for (const match of text.matchAll(/\S+/g)) {
+        const range = document.createRange()
+        range.setStart(node, match.index)
+        range.setEnd(node, match.index + match[0].length)
+        const box = range.getClientRects()[0]
+        if (box) words.push({ text: match[0], top: Math.round(box.top) })
+      }
+    }
+    if (words.length < 3) continue
+    const last = words.at(-1)
+    const before = words.at(-2)
+    // A new line starts with the last word: it is alone there
+    if (last && before && Math.abs(last.top - before.top) > 5) {
+      found.push(`…${before.text} / ${last.text}`)
+    }
+  }
+  return found
+}
+
 // Every screen that needs no contact
 const PATHS = [
   '/',
@@ -27,6 +58,14 @@ for (const locale of ['en-US', 'uk-UA']) {
           () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
         )
         expect(overflow, path).toBeLessThanOrEqual(0)
+      }
+    })
+
+    test('no text ends with a lone word on its last line', async ({ page }) => {
+      for (const path of PATHS) {
+        await page.goto(path)
+        await expect(page.getByRole('heading', { level: 1 })).toBeVisible()
+        expect(await page.evaluate(findLoneWords), path).toEqual([])
       }
     })
   })

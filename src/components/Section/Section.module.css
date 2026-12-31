@@ -1,6 +1,5 @@
 .section {
-  padding: var(--space-22) 0;
-  scroll-margin-top: 68px;
+  padding: var(--space-18) 0;
 }
 
 .raised {
@@ -9,13 +8,20 @@
 }
 
 .container {
+  width: 100%;
   max-width: var(--container);
   margin: 0 auto;
   padding: 0 var(--space-5);
 }
 
-@media (max-width: 760px) {
+/* Desktop: every section is one screen under the header, its content centred in it.
+   An anchor then shows the whole section, never the tail of the one above */
+@media (min-width: 761px) and (min-height: 600px) {
   .section {
-    padding: var(--space-18) 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-height: calc(100svh - var(--header-height));
+    padding: clamp(var(--space-12), 9vh, var(--space-22)) 0;
   }
 }

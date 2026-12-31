@@ -139,8 +139,11 @@
 
 .tip {
   width: 100%;
-  padding: var(--space-4);
+  margin-top: var(--space-4);
+  padding: var(--space-4) var(--space-5);
+  border: 1px solid var(--color-border);
   border-left: 3px solid var(--color-accent);
+  border-radius: var(--radius-md);
   background: var(--color-surface);
   line-height: 1.5;
   color: var(--color-text-soft);

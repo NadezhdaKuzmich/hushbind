@@ -64,6 +64,7 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), versions follo
 - Tests: Vitest + Testing Library + axe (52 tests), Playwright E2E on desktop and mobile with
   WCAG checks in both themes.
 - GitHub Actions: lint, type-check, coverage, audit, E2E, GitHub Pages deploy. Renovate config.
+- E2E: no text ends with a lone word on its last line at 320px, in English and Ukrainian.
 
 ### Changed
 
@@ -76,6 +77,23 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), versions follo
   buttons wrapping onto two lines).
 - Landing: no fade-in on scroll. Motion stays only where something changes (the carousel, the
   live codes).
+- Design pass for every width and height. One grid that starts at the logo; a wider desktop
+  layout (1240px); app screens in one left-aligned 880px column, text lines at most 64
+  characters.
+- Landing sections fill the screen on desktop. Section links and the logo stop right under the
+  header (`scroll-padding-top` instead of margins), so the first screen is no longer cut.
+- Header: “My contacts” inside the app (marked as the current page there), “Open the app”
+  elsewhere. On short landscape screens the header doesn’t stick; below 360px only the logo mark
+  shows.
+- “← Back” links: on hover the text gets brighter and the arrow nudges left, no underline.
+- Contacts: one main button per screen (“My code” in a row is secondary); the Home Screen tip
+  shows once there is a contact to keep.
+- “Your code” and “Check a caller”: the code box and the field fit six digits instead of
+  stretching across the column.
+- Pairing by text on wide screens: the QR code on the left, the text and actions on the right.
+- Headings wrap in balanced lines and text avoids a lone word on the last line. Ukrainian: short
+  words stay with the next word and the last two words of a text stay together (no-break spaces
+  in the catalog); two long headings shortened.
 
 ### Fixed
 

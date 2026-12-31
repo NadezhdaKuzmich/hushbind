@@ -7,6 +7,8 @@
 }
 
 html {
+  /* Anchors land below the sticky header: one rule for every target */
+  scroll-padding-top: var(--header-height);
   scroll-behavior: smooth;
   -webkit-text-size-adjust: 100%;
 }
@@ -27,6 +29,21 @@ h2,
 h3,
 p {
   margin: 0;
+}
+
+/* Headings: lines of even length, no lone word left on the last line */
+h1,
+h2,
+h3 {
+  text-wrap: balance;
+}
+
+/* Running text: the browser avoids a lone word on the last line. Older browsers ignore both */
+p,
+li,
+dd,
+label {
+  text-wrap: pretty;
 }
 
 a {
@@ -62,6 +79,13 @@ main:focus {
   clip-path: inset(50%);
   white-space: nowrap;
   border: 0;
+}
+
+/* The header stops being sticky there (SiteHeader): nothing to leave room for */
+@media (max-height: 500px) {
+  html {
+    scroll-padding-top: 0;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

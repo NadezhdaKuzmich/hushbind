@@ -26,15 +26,17 @@ function LiveProveCode({ pair }: { pair: Pair }) {
       <p className={styles.lead}>
         <Trans>Read this code to {name} when they ask. A new one appears every 30 seconds.</Trans>
       </p>
-      <CodeDisplay
-        code={code}
-        secondsLeft={secondsLeft}
-        label={t`Your code for ${name}`}
-        countdownLabel={
-          <Plural value={secondsLeft} one="Changes in # second" other="Changes in # seconds" />
-        }
-        size="lg"
-      />
+      <div className={styles.code}>
+        <CodeDisplay
+          code={code}
+          secondsLeft={secondsLeft}
+          label={t`Your code for ${name}`}
+          countdownLabel={
+            <Plural value={secondsLeft} one="Changes in # second" other="Changes in # seconds" />
+          }
+          size="lg"
+        />
+      </div>
       <section aria-labelledby={ruleId} className={styles.rule}>
         <h2 id={ruleId} className={styles.ruleTitle}>
           <Trans>Only on a call you started</Trans>

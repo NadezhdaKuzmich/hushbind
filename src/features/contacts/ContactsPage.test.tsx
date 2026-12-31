@@ -138,11 +138,18 @@ describe('ContactsPage', () => {
     )
   })
 
-  it('suggests adding to the Home Screen, but not when already installed', async () => {
-    const { unmount } = await renderContacts()
+  it('suggests adding to the Home Screen once there are contacts, but not when installed', async () => {
+    // Nothing to keep yet: no tip on a first visit
+    const empty = await renderContacts()
     await screen.findByText(/No contacts yet/)
-    expect(screen.getByRole('complementary', { name: 'Tip' })).toHaveTextContent(/Home Screen/)
-    unmount()
+    expect(screen.queryByRole('complementary', { name: 'Tip' })).not.toBeInTheDocument()
+    empty.unmount()
+
+    const withContacts = await renderContacts(['Mom'])
+    expect(await screen.findByRole('complementary', { name: 'Tip' })).toHaveTextContent(
+      /Home Screen/,
+    )
+    withContacts.unmount()
 
     const standalone = vi
       .spyOn(window, 'matchMedia')
@@ -151,8 +158,8 @@ describe('ContactsPage', () => {
           ({ matches: query.includes('standalone'), media: query }) as MediaQueryList,
       )
     try {
-      await renderContacts()
-      await screen.findByText(/No contacts yet/)
+      await renderContacts(['Mom'])
+      await screen.findByText('Mom')
       expect(screen.queryByRole('complementary', { name: 'Tip' })).not.toBeInTheDocument()
     } finally {
       standalone.mockRestore()

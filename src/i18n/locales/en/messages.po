@@ -399,6 +399,7 @@ msgid "My code for {name}"
 msgstr "My code for {name}"
 
 #: src/features/contacts/ContactsPage.tsx
+#: src/layout/SiteHeader.tsx
 msgid "My contacts"
 msgstr "My contacts"
 

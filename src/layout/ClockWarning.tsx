@@ -34,7 +34,7 @@ export function ClockWarning({ measure = measureOwnSite }: ClockWarningProps) {
 
   // The live region stays in the page, so screen readers announce what appears in it
   return (
-    <div role="status">
+    <div role="status" className={styles.frame}>
       {skew !== null && (
         <p className={styles.warning}>
           {seconds < 90 ? (

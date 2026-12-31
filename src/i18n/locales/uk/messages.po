@@ -10,15 +10,15 @@ msgstr ""
 
 #: src/features/landing/TryIt.tsx
 msgid "“Hi, it’s me. Can you send me the bank details for the rent?”"
-msgstr "«Привіт, це я. Скинеш реквізити для оплати оренди?»"
+msgstr "«Привіт, це я. Скинеш реквізити для оплати оренди?»"
 
 #: src/features/landing/TryIt.tsx
 msgid "“Mom, it’s me. I crashed the car, I need money right now. Please don’t tell Dad.”"
-msgstr "«Мамо, це я. Я розбив машину, мені терміново потрібні гроші. Тільки не кажи татові, будь ласка.»"
+msgstr "«Мамо, це я. Я розбив машину, мені терміново потрібні гроші. Тільки не кажи татові, будь ласка.»"
 
 #: src/features/landing/TryIt.tsx
 msgid "“Sure. What’s our code?”"
-msgstr "«Звісно. Який у нас код?»"
+msgstr "«Звісно. Який у нас код?»"
 
 #. placeholder {0}: String(i + 1)
 #. placeholder {1}: String(count)
@@ -29,11 +29,11 @@ msgstr "{0} з {1}: {2}"
 
 #: src/features/check/CallerCheck.tsx
 msgid "{minutes, plural, one {Checking is paused for # minute.} other {Checking is paused for # minutes.}}"
-msgstr "{minutes, plural, one {Перевірку призупинено на # хвилину.} few {Перевірку призупинено на # хвилини.} many {Перевірку призупинено на # хвилин.} other {Перевірку призупинено на # хвилини.}}"
+msgstr "{minutes, plural, one {Перевірку призупинено на # хвилину.} few {Перевірку призупинено на # хвилини.} many {Перевірку призупинено на # хвилин.} other {Перевірку призупинено на # хвилини.}}"
 
 #: src/layout/ClockWarning.tsx
 msgid "{minutes, plural, one {This phone’s clock is off by # minute.} other {This phone’s clock is off by # minutes.}}"
-msgstr "{minutes, plural, one {Годинник на цьому телефоні збився на # хвилину.} few {Годинник на цьому телефоні збився на # хвилини.} many {Годинник на цьому телефоні збився на # хвилин.} other {Годинник на цьому телефоні збився на # хвилини.}}"
+msgstr "{minutes, plural, one {Годинник на цьому телефоні збився на # хвилину.} few {Годинник на цьому телефоні збився на # хвилини.} many {Годинник на цьому телефоні збився на # хвилин.} other {Годинник на цьому телефоні збився на # хвилини.}}"
 
 #: src/features/contacts/ContactList.tsx
 msgid "{name} removed."
@@ -41,52 +41,52 @@ msgstr "Контакт «{name}» видалено."
 
 #: src/layout/ClockWarning.tsx
 msgid "{seconds, plural, one {This phone’s clock is off by # second.} other {This phone’s clock is off by # seconds.}}"
-msgstr "{seconds, plural, one {Годинник на цьому телефоні збився на # секунду.} few {Годинник на цьому телефоні збився на # секунди.} many {Годинник на цьому телефоні збився на # секунд.} other {Годинник на цьому телефоні збився на # секунди.}}"
+msgstr "{seconds, plural, one {Годинник на цьому телефоні збився на # секунду.} few {Годинник на цьому телефоні збився на # секунди.} many {Годинник на цьому телефоні збився на # секунд.} other {Годинник на цьому телефоні збився на # секунди.}}"
 
 #: src/features/landing/LiveCode.tsx
 #: src/features/prove/ProvePage.tsx
 msgid "{secondsLeft, plural, one {Changes in # second} other {Changes in # seconds}}"
-msgstr "{secondsLeft, plural, one {Зміниться через # секунду} few {Зміниться через # секунди} many {Зміниться через # секунд} other {Зміниться через # секунди}}"
+msgstr "{secondsLeft, plural, one {Зміниться через # секунду} few {Зміниться через # секунди} many {Зміниться через # секунд} other {Зміниться через # секунди}}"
 
 #: src/features/landing/WhyItWorks.tsx
 msgid "A cloned voice copies how someone sounds. It can’t copy a secret that lives only on two phones."
-msgstr "Клонований голос копіює, як людина звучить. Але він не скопіює секрет, який є лише на двох телефонах."
+msgstr "Клонований голос копіює, як людина звучить. Але він не скопіює секрет, який є лише на двох телефонах."
 
 #: src/features/check/CallerCheck.tsx
 msgid "A real {name} never refuses to read the code. “No time”, “the app is broken” — hang up and call them back on the number you know."
-msgstr "Якщо це справді {name}, вам прочитають код без відмовок. «Немає часу», «застосунок зламався» — покладіть слухавку й передзвоніть на номер, який ви знаєте."
+msgstr "Якщо це справді {name}, вам прочитають код без відмовок. «Немає часу», «застосунок зламався» — покладіть слухавку й передзвоніть на номер, який ви знаєте."
 
 #: src/features/landing/Hero.tsx
 msgid "A voice can be cloned. <0>A shared secret can’t.</0>"
-msgstr "Голос можна клонувати. <0>Спільний секрет — ні.</0>"
+msgstr "Голос можна клонувати. <0>Спільний секрет — ні.</0>"
 
 #: src/features/landing/Privacy.tsx
 msgid "Accounts use passkeys — no email, no phone number, no password. The server stores only encrypted data it can’t read."
-msgstr "Акаунти працюють на ключах доступу (passkeys) — без пошти, номера телефону й пароля. Сервер зберігає лише зашифровані дані, які не може прочитати."
+msgstr "Акаунти працюють на ключах доступу (passkeys) — без пошти, номера телефону й пароля. Сервер зберігає лише зашифровані дані, які не може прочитати."
 
 #: src/features/contacts/InstallTip.tsx
 msgid "Add Hushbind to your Home Screen: it opens like an app, works without internet, and the browser won’t clear your contacts after a week without visits."
-msgstr "Додайте Hushbind на головний екран: він відкриватиметься як застосунок, працюватиме без інтернету, а браузер не видалить ваші контакти після тижня без відвідувань."
+msgstr "Додайте Hushbind на головний екран: він відкриватиметься як застосунок, працюватиме без інтернету, а браузер не видалить ваші контакти після тижня без відвідувань."
 
 #: src/features/landing/FinalCta.tsx
 msgid "Agree on a code before the call comes"
-msgstr "Домовтеся про код до того, як пролунає дзвінок"
+msgstr "Домовтеся про код до дзвінка"
 
 #: src/features/rules/RulesPage.tsx
 msgid "All you need to remember when a call feels urgent."
-msgstr "Усе, що треба пам’ятати, коли дзвінок здається терміновим."
+msgstr "Усе, що треба пам’ятати, коли дзвінок здається терміновим."
 
 #: src/features/pair/PairDemo.tsx
 msgid "An attacker sits between the phones and swaps every message."
-msgstr "Зловмисник стоїть між телефонами й підміняє кожне повідомлення."
+msgstr "Зловмисник стоїть між телефонами й підміняє кожне повідомлення."
 
 #: src/layout/SiteFooter.tsx
 msgid "An open-source pet project, not a commercial product."
-msgstr "Особистий проєкт з відкритим кодом, а не комерційний продукт."
+msgstr "Особистий проєкт з відкритим кодом, а не комерційний продукт."
 
 #: src/features/check/CallerCheck.tsx
 msgid "Ask {name} to read their code, then type what you hear."
-msgstr "Хай {name} прочитає свій код, а ви введіть те, що почуєте."
+msgstr "Хай {name} прочитає свій код, а ви введіть те, що почуєте."
 
 #: src/features/landing/HowItWorks.tsx
 msgid "Ask for the code"
@@ -94,30 +94,30 @@ msgstr "Попросіть код"
 
 #: src/features/pair/RemotePairing.tsx
 msgid "Ask the other person to start pairing and send you their invite, or show it on their screen."
-msgstr "Попросіть іншу людину почати зв’язування й надіслати вам запрошення або показати його на своєму екрані."
+msgstr "Попросіть іншу людину почати зв’язування й надіслати вам запрошення або показати його на своєму екрані."
 
 #: src/features/check/CheckPage.tsx
 #: src/features/pair/PairPage.tsx
 #: src/features/prove/ProvePage.tsx
 #: src/features/rules/RulesPage.tsx
 msgid "Back to contacts"
-msgstr "Назад до контактів"
+msgstr "Назад до контактів"
 
 #: src/features/landing/Privacy.tsx
 msgid "Backups are end-to-end encrypted with a key only you hold."
-msgstr "Резервні копії наскрізно зашифровані ключем, який є лише у вас."
+msgstr "Резервні копії наскрізно зашифровані ключем, який є лише у вас."
 
 #: src/features/landing/HowItWorks.tsx
 msgid "Both phones compute the same 6-digit code from the secret and the current time. No network needed, works in airplane mode."
-msgstr "Обидва телефони обчислюють однаковий 6-значний код із секрету й поточного часу. Мережа не потрібна, працює навіть у режимі польоту."
+msgstr "Обидва телефони обчислюють однаковий 6-значний код із секрету й поточного часу. Мережа не потрібна, працює навіть у режимі польоту."
 
 #: src/features/pair/PairPage.tsx
 msgid "Both phones on this screen, with or without an attacker."
-msgstr "Обидва телефони на цьому екрані — зі зловмисником або без."
+msgstr "Обидва телефони на цьому екрані — зі зловмисником або без."
 
 #: src/features/landing/WhyItWorks.tsx
 msgid "Built on the same idea as bank 2FA"
-msgstr "Та сама ідея, що й 2FA у банку"
+msgstr "Та сама ідея, що й 2FA у банку"
 
 #: src/features/landing/TryIt.tsx
 msgid "Call scenarios"
@@ -125,7 +125,7 @@ msgstr "Сценарії дзвінка"
 
 #: src/components/QrScanner/QrScanner.tsx
 msgid "Camera access is off for this site. Allow it in the browser settings, or paste the text instead."
-msgstr "Доступ до камери для цього сайту вимкнено. Дозвольте його в налаштуваннях браузера або вставте текст."
+msgstr "Доступ до камери для цього сайту вимкнено. Дозвольте його в налаштуваннях браузера або вставте текст."
 
 #: src/features/contacts/RemoveConfirm.tsx
 #: src/features/contacts/RenameForm.tsx
@@ -146,11 +146,11 @@ msgstr "Перевірити"
 
 #: src/features/check/CheckPage.tsx
 msgid "Check a caller"
-msgstr "Перевірити, хто дзвонить"
+msgstr "Перевірити, хто дзвонить"
 
 #: src/features/check/CallerCheck.tsx
 msgid "Check again"
-msgstr "Перевірити ще раз"
+msgstr "Перевірити ще раз"
 
 #: src/features/contacts/ContactItem.tsx
 msgid "Check caller"
@@ -166,7 +166,7 @@ msgstr "Контрольне число"
 
 #: src/features/pair/PairDemo.tsx
 msgid "Checked that the revealed key matches the commitment, then worked out the shared secret."
-msgstr "Перевірив, що розкритий ключ збігається із зобов’язанням, і обчислив спільний секрет."
+msgstr "Перевірив, що розкритий ключ збігається із зобов’язанням, і обчислив спільний секрет."
 
 #: src/components/QrScanner/QrScanner.tsx
 msgid "Close"
@@ -178,35 +178,35 @@ msgstr "Код збігається"
 
 #: src/features/landing/TryIt.tsx
 msgid "Code on your screen"
-msgstr "Код на вашому екрані"
+msgstr "Код на вашому екрані"
 
 #: src/features/landing/TryIt.tsx
 msgid "Code the caller says"
-msgstr "Код, який називає той, хто дзвонить"
+msgstr "Код, який називає той, хто дзвонить"
 
 #: src/features/check/CallerCheck.tsx
 msgid "Code you hear"
-msgstr "Код, який ви чуєте"
+msgstr "Код, який ви чуєте"
 
 #: src/features/landing/HowItWorks.tsx
 msgid "Codes change every 30 s"
-msgstr "Коди змінюються кожні 30 с"
+msgstr "Коди змінюються кожні 30 с"
 
 #: src/features/landing/HowItWorks.tsx
 msgid "Codes change every 30 seconds"
-msgstr "Коди змінюються кожні 30 секунд"
+msgstr "Коди змінюються кожні 30 секунд"
 
 #: src/features/landing/TryIt.tsx
 msgid "Codes differ. Hang up and call back on the number you know."
-msgstr "Коди різні. Покладіть слухавку й передзвоніть на номер, який ви знаєте."
+msgstr "Коди різні. Покладіть слухавку й передзвоніть на номер, який ви знаєте."
 
 #: src/features/landing/TryIt.tsx
 msgid "Codes match. It’s really them."
-msgstr "Коди збігаються. Це справді рідна людина."
+msgstr "Коди збігаються. Це справді рідна людина."
 
 #: src/layout/ClockWarning.tsx
 msgid "Codes won’t match: turn on automatic date and time in Settings."
-msgstr "Коди не збігатимуться: увімкніть автоматичні дату й час у налаштуваннях."
+msgstr "Коди не збігатимуться: увімкніть автоматичні дату й час у налаштуваннях."
 
 #: src/features/pair/PairDemo.tsx
 msgid "Commitment"
@@ -214,15 +214,15 @@ msgstr "Зобов’язання"
 
 #: src/features/landing/HowItWorks.tsx
 msgid "Compare and decide"
-msgstr "Порівняйте й вирішіть"
+msgstr "Порівняйте й вирішіть"
 
 #: src/features/pair/RemotePairing.tsx
 msgid "Compare check numbers"
-msgstr "Порівняйте контрольні числа"
+msgstr "Порівняйте контрольні числа"
 
 #: src/features/pair/FinishPairing.tsx
 msgid "Compare it with the number on their phone — side by side, or on a video call. Not by text message: whoever could change the messages could change that too."
-msgstr "Порівняйте його з числом на телефоні іншої людини — поруч або у відеодзвінку. Не в повідомленні: хто міг підмінити повідомлення, підмінить і його."
+msgstr "Порівняйте його з числом на телефоні іншої людини — поруч або у відеодзвінку. Не в повідомленні: хто міг підмінити повідомлення, підмінить і його."
 
 #: src/features/contacts/ContactList.tsx
 msgid "Contacts"
@@ -242,21 +242,21 @@ msgstr "Копіювати"
 
 #: src/features/pair/MessageOut.tsx
 msgid "Couldn’t copy. Select the text and copy it."
-msgstr "Не вдалося скопіювати. Виділіть текст і скопіюйте його."
+msgstr "Не вдалося скопіювати. Виділіть текст і скопіюйте його."
 
 #: src/features/pairs/VaultBoundary.tsx
 msgid "Couldn’t open your contacts on this device. Private browsing or blocked site storage can cause this."
-msgstr "Не вдалося відкрити ваші контакти на цьому пристрої. Таке буває в приватному режимі або коли сховище сайту заблоковане."
+msgstr "Не вдалося відкрити ваші контакти на цьому пристрої. Таке буває в приватному режимі або коли сховище сайту заблоковане."
 
 #: src/features/contacts/RemoveConfirm.tsx
 msgid "Couldn’t remove. Try again."
-msgstr "Не вдалося видалити. Спробуйте ще раз."
+msgstr "Не вдалося видалити. Спробуйте ще раз."
 
 #: src/features/contacts/RenameForm.tsx
 #: src/features/pair/FinishPairing.tsx
 #: src/features/pair/NameForm.tsx
 msgid "Couldn’t save. Try again."
-msgstr "Не вдалося зберегти. Спробуйте ще раз."
+msgstr "Не вдалося зберегти. Спробуйте ще раз."
 
 #: src/features/pair/NameForm.tsx
 msgid "Demo phone A"
@@ -268,19 +268,19 @@ msgstr "Демо-телефон B"
 
 #: src/features/pair/PairDemo.tsx
 msgid "Do the check numbers match?"
-msgstr "Контрольні числа збігаються?"
+msgstr "Контрольні числа збігаються?"
 
 #: src/features/landing/Privacy.tsx
 msgid "Family secrets are created on your phones and never sent to a server."
-msgstr "Сімейні секрети створюються на ваших телефонах і ніколи не надсилаються на сервер."
+msgstr "Сімейні секрети створюються на ваших телефонах і ніколи не надсилаються на сервер."
 
 #: src/features/landing/FinalCta.tsx
 msgid "Follow on GitHub"
-msgstr "Стежити на GitHub"
+msgstr "Стежити на GitHub"
 
 #: src/features/landing/HowItWorks.tsx
 msgid "Four steps, one minute to set up"
-msgstr "Чотири кроки, хвилина на налаштування"
+msgstr "Чотири кроки, хвилина на налаштування"
 
 #: src/features/pair/PairDemo.tsx
 #: src/features/pair/RemotePairing.tsx
@@ -293,7 +293,7 @@ msgstr "На головну"
 
 #: src/features/pair/PairDemo.tsx
 msgid "Good catch. An attacker was in the middle: each phone paired with the attacker, not with the other phone. Nothing was saved."
-msgstr "Добре помітили. Посередині був зловмисник: кожен телефон зв’язався з ним, а не з іншим телефоном. Нічого не збережено."
+msgstr "Добре помітили. Посередині був зловмисник: кожен телефон зв’язався з ним, а не з іншим телефоном. Нічого не збережено."
 
 #: src/features/rules/RulesIntro.tsx
 msgid "Got it"
@@ -301,15 +301,15 @@ msgstr "Зрозуміло"
 
 #: src/features/pair/PairDemo.tsx
 msgid "Got phone B’s key, worked out the shared secret and its check number. Now it reveals its own key."
-msgstr "Отримав ключ телефона B, обчислив спільний секрет і його контрольне число. Тепер розкриває свій ключ."
+msgstr "Отримав ключ телефона B, обчислив спільний секрет і його контрольне число. Тепер розкриває свій ключ."
 
 #: src/features/rules/Rules.tsx
 msgid "Hang up and call the number you already know. A real person won’t mind."
-msgstr "Покладіть слухавку й зателефонуйте на номер, який ви вже знаєте. Справжня людина не образиться."
+msgstr "Покладіть слухавку й зателефонуйте на номер, який ви вже знаєте. Справжня людина не образиться."
 
 #: src/features/check/CallerCheck.tsx
 msgid "Hang up. Call {name} back on the number you know — not the one that called you."
-msgstr "Покладіть слухавку. Передзвоніть на відомий вам номер контакту «{name}» — не на той, з якого дзвонили."
+msgstr "Покладіть слухавку. Передзвоніть на відомий вам номер контакту «{name}» — не на той, з якого дзвонили."
 
 #: src/features/landing/WhyItWorks.tsx
 msgid "Honest limits"
@@ -317,29 +317,29 @@ msgstr "Чесні обмеження"
 
 #: src/features/landing/HowItWorks.tsx
 msgid "How Hushbind works"
-msgstr "Як працює Hushbind"
+msgstr "Як працює Hushbind"
 
 #: src/features/landing/Hero.tsx
 #: src/features/landing/HowItWorks.tsx
 #: src/layout/SiteHeader.tsx
 msgid "How it works"
-msgstr "Як це працює"
+msgstr "Як це працює"
 
 #: src/layout/FramedNotice.tsx
 msgid "Hushbind can’t open inside another site"
-msgstr "Hushbind не відкривається всередині іншого сайту"
+msgstr "Hushbind не відкривається всередині іншого сайту"
 
 #: src/features/landing/FinalCta.tsx
 msgid "Hushbind is an open-source pet project in active development. The web app works on this device today; accounts and sync come next, then a phone app."
-msgstr "Hushbind — особистий проєкт з відкритим кодом, який активно розвивається. Вебзастосунок уже працює на цьому пристрої; далі будуть акаунти й синхронізація, потім застосунок для телефона."
+msgstr "Hushbind — особистий проєкт з відкритим кодом, який активно розвивається. Вебзастосунок уже працює на цьому пристрої; далі будуть акаунти й синхронізація, потім застосунок для телефона."
 
 #: src/features/rules/Rules.tsx
 msgid "If a caller asks for your code, hang up: scammers ask for codes to pass them on."
-msgstr "Якщо той, хто дзвонить, просить ваш код, покладіть слухавку: шахраї просять коди, щоб передати їх далі."
+msgstr "Якщо той, хто дзвонить, просить ваш код, покладіть слухавку: шахраї просять коди, щоб передати їх далі."
 
 #: src/features/prove/ProvePage.tsx
 msgid "If someone calls you and asks for your code, hang up and call {name} back yourself. Scammers ask for codes to pass them on."
-msgstr "Якщо вам дзвонять і просять ваш код, покладіть слухавку й самі передзвоніть контакту «{name}». Шахраї просять коди, щоб передати їх далі."
+msgstr "Якщо вам дзвонять і просять ваш код, покладіть слухавку й самі передзвоніть контакту «{name}». Шахраї просять коди, щоб передати їх далі."
 
 #: src/features/rules/Rules.tsx
 msgid "In doubt? Call back."
@@ -347,11 +347,11 @@ msgstr "Сумніваєтеся? Передзвоніть."
 
 #: src/features/pair/PairDemo.tsx
 msgid "In real life you compare them out loud or on video. The same number on both phones means no one is in the middle."
-msgstr "У житті їх порівнюють уголос або у відеодзвінку. Однакове число на обох телефонах означає, що посередині нікого немає."
+msgstr "У житті їх порівнюють уголос або у відеодзвінку. Однакове число на обох телефонах означає, що посередині нікого немає."
 
 #: src/features/landing/WhyItWorks.tsx
 msgid "It protects only if you ask. If the scammer has your relative’s unlocked phone, no code can help."
-msgstr "Захищає, лише якщо ви запитуєте код. Якщо в шахрая розблокований телефон вашого родича, жоден код не допоможе."
+msgstr "Захищає, лише якщо ви запитуєте код. Якщо в шахрая розблокований телефон вашого родича, жоден код не допоможе."
 
 #: src/features/pair/PairPage.tsx
 msgid "Join"
@@ -359,11 +359,11 @@ msgstr "Приєднатися"
 
 #: src/features/pair/PairPage.tsx
 msgid "Join pairing"
-msgstr "Приєднатися до зв’язування"
+msgstr "Приєднатися до зв’язування"
 
 #: src/features/pair/PairDemo.tsx
 msgid "Kept the commitment and made its own key pair."
-msgstr "Зберіг зобов’язання й створив власну пару ключів."
+msgstr "Зберіг зобов’язання й створив власну пару ключів."
 
 #: src/layout/PageLoading.tsx
 msgid "Loading…"
@@ -373,11 +373,11 @@ msgstr "Завантаження…"
 #. placeholder {1}: formatCode(view.session.bResult.sas)
 #: src/features/pair/PairDemo.tsx
 msgid "Look again: {0} and {1} are different. Saving now would pair each phone with the attacker."
-msgstr "Подивіться ще раз: {0} і {1} різні. Якщо зберегти зараз, кожен телефон буде зв’язаний зі зловмисником."
+msgstr "Подивіться ще раз: {0} і {1} різні. Якщо зберегти зараз, кожен телефон буде зв’язаний зі зловмисником."
 
 #: src/features/pair/PairDemo.tsx
 msgid "Made a key pair and a commitment: a hash of its public key. The key itself stays hidden for now."
-msgstr "Створив пару ключів і зобов’язання: хеш свого публічного ключа. Сам ключ поки прихований."
+msgstr "Створив пару ключів і зобов’язання: хеш свого публічного ключа. Сам ключ поки прихований."
 
 #: src/layout/SiteHeader.tsx
 msgid "Main"
@@ -385,7 +385,7 @@ msgstr "Основна"
 
 #: src/features/landing/Hero.tsx
 msgid "Mom’s code for you"
-msgstr "Код мами для вас"
+msgstr "Код мами для вас"
 
 #: src/features/landing/Hero.tsx
 msgid "Mom’s phone"
@@ -400,20 +400,21 @@ msgid "My code for {name}"
 msgstr "Мій код: {name}"
 
 #: src/features/contacts/ContactsPage.tsx
+#: src/layout/SiteHeader.tsx
 msgid "My contacts"
 msgstr "Мої контакти"
 
 #: src/features/pair/PairDemo.tsx
 msgid "Name each other"
-msgstr "Назвіть одне одного"
+msgstr "Назвіть одне одного"
 
 #: src/features/pair/FinishPairing.tsx
 msgid "Name for this contact"
-msgstr "Ім’я для цього контакту"
+msgstr "Ім’я для цього контакту"
 
 #: src/features/pair/RemotePairing.tsx
 msgid "Name this contact"
-msgstr "Назвіть цей контакт"
+msgstr "Назвіть цей контакт"
 
 #: src/features/contacts/RenameForm.tsx
 msgid "New name for {oldName}"
@@ -425,31 +426,31 @@ msgstr "Наступний слайд"
 
 #: src/components/QrScanner/QrScanner.tsx
 msgid "No camera found. Paste the text instead."
-msgstr "Камеру не знайдено. Вставте текст."
+msgstr "Камеру не знайдено. Вставте текст."
 
 #: src/features/contacts/ContactList.tsx
 msgid "No contacts yet. Pair with someone you trust — best side by side — or try it on this device first."
-msgstr "Контактів поки немає. Зв’яжіться з людиною, якій довіряєте — найкраще поруч — або спершу спробуйте на цьому пристрої."
+msgstr "Контактів поки немає. Зв’яжіться з людиною, якій довіряєте — найкраще поруч — або спершу спробуйте на цьому пристрої."
 
 #: src/features/landing/Privacy.tsx
 msgid "No trackers, no ads, no analytics. The code is open source."
-msgstr "Жодних трекерів, реклами чи аналітики. Код відкритий."
+msgstr "Жодних трекерів, реклами чи аналітики. Код відкритий."
 
 #: src/features/landing/WhyItWorks.tsx
 msgid "Nothing to look up online"
-msgstr "Нічого не знайти в інтернеті"
+msgstr "Нічого не знайти в інтернеті"
 
 #: src/features/pair/RemotePairing.tsx
 msgid "Nothing was saved. Different numbers mean someone may be in the middle. Pair again side by side."
-msgstr "Нічого не збережено. Різні числа означають, що посередині може бути хтось. Зв’яжіться ще раз, поруч."
+msgstr "Нічого не збережено. Різні числа означають, що посередині може бути хтось. Зв’яжіться ще раз, поруч."
 
 #: src/features/pair/PairDemo.tsx
 msgid "Nothing was saved. If the numbers really differ, someone may be in the middle — pair again, side by side."
-msgstr "Нічого не збережено. Якщо числа справді різні, посередині може бути хтось — зв’яжіться ще раз, поруч."
+msgstr "Нічого не збережено. Якщо числа справді різні, посередині може бути хтось — зв’яжіться ще раз, поруч."
 
 #: src/features/pair/RemotePairing.tsx
 msgid "Now you can check each other’s calls. The secret stays on this phone."
-msgstr "Тепер ви можете перевіряти дзвінки одне одного. Секрет залишається на цьому телефоні."
+msgstr "Тепер ви можете перевіряти дзвінки одне одного. Секрет залишається на цьому телефоні."
 
 #: src/features/pair/FinishPairing.tsx
 msgid "Numbers match"
@@ -457,23 +458,23 @@ msgstr "Числа збігаються"
 
 #: src/features/pair/NameForm.tsx
 msgid "On phone A, phone B is called"
-msgstr "На телефоні A телефон B називається"
+msgstr "На телефоні A телефон B називається"
 
 #: src/features/pair/NameForm.tsx
 msgid "On phone B, phone A is called"
-msgstr "На телефоні B телефон A називається"
+msgstr "На телефоні B телефон A називається"
 
 #: src/features/landing/WhyItWorks.tsx
 msgid "One secret per pair"
-msgstr "Один секрет на пару"
+msgstr "Один секрет на пару"
 
 #: src/features/prove/ProvePage.tsx
 msgid "Only on a call you started"
-msgstr "Лише у дзвінку, який почали ви"
+msgstr "Лише у дзвінку, який почали ви"
 
 #: src/layout/FramedNotice.tsx
 msgid "Open Hushbind in a new tab"
-msgstr "Відкрити Hushbind у новій вкладці"
+msgstr "Відкрити Hushbind у новій вкладці"
 
 #: src/features/landing/FinalCta.tsx
 #: src/layout/SiteHeader.tsx
@@ -482,36 +483,36 @@ msgstr "Відкрити застосунок"
 
 #: src/features/pairs/VaultBoundary.tsx
 msgid "Opening your contacts…"
-msgstr "Відкриваємо ваші контакти…"
+msgstr "Відкриваємо ваші контакти…"
 
 #: src/features/pair/MessageOut.tsx
 msgid "Or copy the text and send it:"
-msgstr "Або скопіюйте текст і надішліть його:"
+msgstr "Або скопіюйте текст і надішліть його:"
 
 #: src/features/pair/PairPage.tsx
 msgid "Other ways to pair"
-msgstr "Інші способи зв’язування"
+msgstr "Інші способи зв’язування"
 
 #: src/features/landing/WhyItWorks.tsx
 msgid "Overheard? Useless in 30 s"
-msgstr "Підслухали? За 30 с код уже марний"
+msgstr "Підслухали? За 30 с код уже марний"
 
 #: src/features/not-found/NotFoundPage.tsx
 msgid "Page not found"
-msgstr "Сторінку не знайдено"
+msgstr "Сторінку не знайдено"
 
 #: src/features/pair/PairDemo.tsx
 msgid "Pair again"
-msgstr "Зв’язати ще раз"
+msgstr "Зв’язати ще раз"
 
 #: src/features/landing/HowItWorks.tsx
 msgid "Pair once"
-msgstr "Зв’яжіться один раз"
+msgstr "Зв’яжіться один раз"
 
 #: src/features/contacts/ContactsPage.tsx
 #: src/features/pair/PairPage.tsx
 msgid "Pair with someone"
-msgstr "Зв’язатися з людиною"
+msgstr "Зв’язатися з людиною"
 
 #: src/features/contacts/ContactItem.tsx
 msgid "Paired on <0>{pairedOn}</0>"
@@ -523,7 +524,7 @@ msgstr "Зв’язано: {name}"
 
 #: src/features/pair/PairDemo.tsx
 msgid "Pairing failed"
-msgstr "Зв’язування не вдалося"
+msgstr "Зв’язування не вдалося"
 
 #: src/features/pair/PairDemo.tsx
 #: src/features/pair/RemotePairing.tsx
@@ -536,11 +537,11 @@ msgstr "Вставте запрошення"
 
 #: src/features/contacts/ContactsPage.tsx
 msgid "People you’ve paired with. Each pair has its own codes, and the secret never leaves this device."
-msgstr "Люди, з якими ви зв’язані. У кожної пари свої коди, а секрет ніколи не залишає цей пристрій."
+msgstr "Люди, з якими ви зв’язані. У кожної пари свої коди, а секрет ніколи не залишає цей пристрій."
 
 #: src/features/landing/Hero.tsx
 msgid "Pet project · works on this device today"
-msgstr "Особистий проєкт · уже працює на цьому пристрої"
+msgstr "Особистий проєкт · уже працює на цьому пристрої"
 
 #: src/features/pair/PairDemo.tsx
 msgid "Phone A"
@@ -552,11 +553,11 @@ msgstr "Телефон B"
 
 #: src/components/QrScanner/QrScanner.tsx
 msgid "Point the camera at the QR code on the other phone."
-msgstr "Наведіть камеру на QR-код на іншому телефоні."
+msgstr "Наведіть камеру на QR-код на іншому телефоні."
 
 #: src/features/pair/RemotePairing.tsx
 msgid "Preparing your invite…"
-msgstr "Готуємо ваше запрошення…"
+msgstr "Готуємо ваше запрошення…"
 
 #: src/components/Carousel/Carousel.tsx
 msgid "Previous slide"
@@ -568,7 +569,7 @@ msgstr "Приватність"
 
 #: src/features/landing/Privacy.tsx
 msgid "Privacy by design"
-msgstr "Приватність за задумом"
+msgstr "Приватність за задумом"
 
 #: src/features/pair/PairDemo.tsx
 msgid "Public key"
@@ -576,7 +577,7 @@ msgstr "Публічний ключ"
 
 #: src/features/pair/PairDemo.tsx
 msgid "Put an attacker in the middle"
-msgstr "Додати зловмисника посередині"
+msgstr "Зловмисник посередині"
 
 #: src/features/pair/MessageOut.tsx
 msgid "QR code: {label}"
@@ -584,7 +585,7 @@ msgstr "QR-код: {label}"
 
 #: src/features/prove/ProvePage.tsx
 msgid "Read this code to {name} when they ask. A new one appears every 30 seconds."
-msgstr "Прочитайте цей код, коли {name} попросить. Новий з’являється кожні 30 секунд."
+msgstr "Прочитайте цей код, коли {name} попросить. Новий з’являється кожні 30 секунд."
 
 #: src/features/pair/PairDemo.tsx
 msgid "Ready."
@@ -600,7 +601,7 @@ msgstr "Перезавантажити"
 
 #: src/layout/AppCrash.tsx
 msgid "Reload the page. If Hushbind was just updated, this loads the new version. Your contacts stay on this device."
-msgstr "Перезавантажте сторінку. Якщо Hushbind щойно оновився, завантажиться нова версія. Ваші контакти залишаться на цьому пристрої."
+msgstr "Перезавантажте сторінку. Якщо Hushbind щойно оновився, завантажиться нова версія. Ваші контакти залишаться на цьому пристрої."
 
 #: src/features/contacts/ContactItem.tsx
 #: src/features/contacts/RemoveConfirm.tsx
@@ -613,7 +614,7 @@ msgstr "Видалити: {name}"
 
 #: src/features/contacts/RemoveConfirm.tsx
 msgid "Remove {name}? You won’t be able to check each other until you pair again in person."
-msgstr "Видалити «{name}»? Ви не зможете перевіряти одне одного, доки знову не зв’яжетеся особисто."
+msgstr "Видалити «{name}»? Ви не зможете перевіряти одне одного, доки знову не зв’яжетеся особисто."
 
 #: src/features/contacts/ContactItem.tsx
 msgid "Rename"
@@ -625,11 +626,11 @@ msgstr "Перейменувати: {name}"
 
 #: src/features/landing/HowItWorks.tsx
 msgid "Same code — it’s them. Different code or excuses — hang up and call back on the number you already know."
-msgstr "Код збігається — це справді вони. Інший код або відмовки — покладіть слухавку й передзвоніть на номер, який ви вже знаєте."
+msgstr "Код збігається — це справді вони. Інший код або відмовки — покладіть слухавку й передзвоніть на номер, який ви вже знаєте."
 
 #: src/features/landing/TryIt.tsx
 msgid "Same voice. Different code."
-msgstr "Той самий голос. Інший код."
+msgstr "Той самий голос. Інший код."
 
 #: src/features/contacts/RenameForm.tsx
 msgid "Save"
@@ -637,7 +638,7 @@ msgstr "Зберегти"
 
 #: src/features/pair/NameForm.tsx
 msgid "Save both contacts"
-msgstr "Зберегти обидва контакти"
+msgstr "Зберегти обидва контакти"
 
 #: src/features/pair/FinishPairing.tsx
 msgid "Save contact"
@@ -645,7 +646,7 @@ msgstr "Зберегти контакт"
 
 #: src/features/pair/PairDemo.tsx
 msgid "Saved two demo contacts"
-msgstr "Збережено два демо-контакти"
+msgstr "Збережено два демо-контакти"
 
 #: src/features/contacts/RenameForm.tsx
 msgid "Saving…"
@@ -653,11 +654,11 @@ msgstr "Зберігаємо…"
 
 #: src/features/landing/Hero.tsx
 msgid "Scammers need only a few seconds of audio to sound exactly like your son or mom. Hushbind gives every pair of people who trust each other a secret 6-digit code that changes every 30 seconds. Ask for it — and know who is really calling."
-msgstr "Шахраям вистачає кількох секунд запису, щоб говорити точно як ваш син чи мама. Hushbind дає кожній парі людей, які довіряють одне одному, секретний 6-значний код, що змінюється кожні 30 секунд. Попросіть його — і знатимете, хто насправді дзвонить."
+msgstr "Шахраям вистачає кількох секунд запису, щоб говорити точно як ваш син чи мама. Hushbind дає кожній парі людей, які довіряють одне одному, секретний 6-значний код, що змінюється кожні 30 секунд. Попросіть його — і знатимете, хто насправді дзвонить."
 
 #: src/features/landing/HowItWorks.tsx
 msgid "Scan each other’s QR code in person, or pair remotely and confirm a short check number by voice. Your phones agree on a secret that never travels over the internet."
-msgstr "Відскануйте QR-коди одне одного наживо або зв’яжіться дистанційно й звірте голосом коротке контрольне число. Телефони домовляються про секрет, який ніколи не передається через інтернет."
+msgstr "Відскануйте QR-коди одне одного наживо або зв’яжіться дистанційно й звірте голосом коротке контрольне число. Телефони домовляються про секрет, який ніколи не передається через інтернет."
 
 #: src/features/pair/MessageIn.tsx
 msgid "Scan QR code"
@@ -665,39 +666,39 @@ msgstr "Сканувати QR-код"
 
 #: src/features/landing/WhyItWorks.tsx
 msgid "Security questions leak through social media. A random secret can’t be guessed from your photos."
-msgstr "Відповіді на секретні питання витікають через соцмережі. Випадковий секрет не вгадати з ваших фото."
+msgstr "Відповіді на секретні питання витікають через соцмережі. Випадковий секрет не вгадати з ваших фото."
 
 #: src/features/pair/RemotePairing.tsx
 msgid "Send them this last message"
-msgstr "Надішліть їм це останнє повідомлення"
+msgstr "Надішліть їм це останнє повідомлення"
 
 #: src/features/pair/PairDemo.tsx
 msgid "Send to phone A"
-msgstr "Надіслати на телефон A"
+msgstr "Надіслати на телефон A"
 
 #: src/features/pair/PairDemo.tsx
 msgid "Send to phone B"
-msgstr "Надіслати на телефон B"
+msgstr "Надіслати на телефон B"
 
 #: src/features/pair/RemotePairing.tsx
 msgid "Send your invite"
-msgstr "Надішліть своє запрошення"
+msgstr "Надішліть своє запрошення"
 
 #: src/features/pair/RemotePairing.tsx
 msgid "Send your reply"
-msgstr "Надішліть свою відповідь"
+msgstr "Надішліть свою відповідь"
 
 #: src/features/pair/RemotePairing.tsx
 msgid "Show or send this to the person you’re pairing with. It works once, for 10 minutes."
-msgstr "Покажіть або надішліть це людині, з якою зв’язуєтеся. Діє один раз, 10 хвилин."
+msgstr "Покажіть або надішліть це людині, з якою зв’язуєтеся. Діє один раз, 10 хвилин."
 
 #: src/features/landing/Privacy.tsx
 msgid "Sign in with Face ID, Touch ID or your device PIN through passkeys."
-msgstr "Вхід через Face ID, Touch ID або PIN-код пристрою за допомогою ключів доступу."
+msgstr "Вхід через Face ID, Touch ID або PIN-код пристрою за допомогою ключів доступу."
 
 #: src/layout/SiteHeader.tsx
 msgid "Skip to content"
-msgstr "Перейти до вмісту"
+msgstr "Перейти до вмісту"
 
 #: src/components/Carousel/Carousel.tsx
 msgid "slide"
@@ -711,19 +712,19 @@ msgstr "Слайд {0}: {1}"
 
 #: src/features/rules/Rules.tsx
 msgid "Someone calls and says it’s them? Ask for their code and check it here. Never the other way round."
-msgstr "Вам дзвонять і кажуть, що це рідна людина? Попросіть код і перевірте його тут. Ніколи навпаки."
+msgstr "Вам дзвонять і кажуть, що це рідна людина? Попросіть код і перевірте його тут. Ніколи навпаки."
 
 #: src/features/landing/HowItWorks.tsx
 msgid "Something feels off? Ask"
-msgstr "Щось не так? Запитайте"
+msgstr "Щось не так? Запитайте"
 
 #: src/layout/AppCrash.tsx
 msgid "Something went wrong"
-msgstr "Щось пішло не так"
+msgstr "Щось пішло не так"
 
 #: src/features/pair/PairDemo.tsx
 msgid "Something went wrong, and nothing was saved."
-msgstr "Щось пішло не так, нічого не збережено."
+msgstr "Щось пішло не так, нічого не збережено."
 
 #: src/layout/SiteFooter.tsx
 msgid "Source code"
@@ -741,7 +742,7 @@ msgstr "Почати знову"
 
 #: src/components/Carousel/Carousel.tsx
 msgid "Start automatic slide show"
-msgstr "Увімкнути автоматичний показ слайдів"
+msgstr "Увімкнути автоматичний показ слайдів"
 
 #: src/features/pair/PairPage.tsx
 msgid "Start pairing"
@@ -749,47 +750,47 @@ msgstr "Почати зв’язування"
 
 #: src/features/pair/PairDemo.tsx
 msgid "Step {step} of 4"
-msgstr "Крок {step} із 4"
+msgstr "Крок {step} із 4"
 
 #: src/features/pair/PairDemo.tsx
 msgid "Step {step} of 4."
-msgstr "Крок {step} з 4."
+msgstr "Крок {step} з 4."
 
 #: src/components/Carousel/Carousel.tsx
 msgid "Stop automatic slide show"
-msgstr "Зупинити автоматичний показ слайдів"
+msgstr "Зупинити автоматичний показ слайдів"
 
 #: src/features/pair/RemotePairing.tsx
 msgid "That doesn’t look like a Hushbind pairing message. Copy all of it and try again."
-msgstr "Це не схоже на повідомлення для зв’язування Hushbind. Скопіюйте його повністю й спробуйте ще раз."
+msgstr "Це не схоже на повідомлення для зв’язування Hushbind. Скопіюйте його повністю й спробуйте ще раз."
 
 #: src/features/rules/Rules.tsx
 msgid "The caller proves."
-msgstr "Доводить той, хто дзвонить."
+msgstr "Доводить той, хто дзвонить."
 
 #: src/features/landing/TryIt.tsx
 msgid "The caller says"
-msgstr "Той, хто дзвонить, каже"
+msgstr "Той, хто дзвонить, каже"
 
 #: src/components/QrScanner/QrScanner.tsx
 msgid "The camera didn’t start. Paste the text instead."
-msgstr "Камера не запустилася. Вставте текст."
+msgstr "Камера не запустилася. Вставте текст."
 
 #: src/features/check/CallerCheck.tsx
 msgid "The code came from {name}’s phone. If anything still feels wrong, hang up and call {name} back yourself."
-msgstr "Код надійшов із телефона контакту «{name}». Якщо щось усе одно здається дивним, покладіть слухавку й передзвоніть самі."
+msgstr "Код надійшов із телефона контакту «{name}». Якщо щось усе одно здається дивним, покладіть слухавку й передзвоніть самі."
 
 #: src/features/pair/RemotePairing.tsx
 msgid "The message looks cut off. Copy all of it and try again."
-msgstr "Схоже, повідомлення обрізане. Скопіюйте його повністю й спробуйте ще раз."
+msgstr "Схоже, повідомлення обрізане. Скопіюйте його повністю й спробуйте ще раз."
 
 #: src/features/pair/PairPage.tsx
 msgid "The other person started and has an invite for you."
-msgstr "Інша людина почала й має для вас запрошення."
+msgstr "Інша людина почала й має для вас запрошення."
 
 #: src/features/pair/RemotePairing.tsx
 msgid "The pairing message was broken. Nothing was saved. Start again."
-msgstr "Повідомлення для зв’язування пошкоджене. Нічого не збережено. Почніть знову."
+msgstr "Повідомлення для зв’язування пошкоджене. Нічого не збережено. Почніть знову."
 
 #: src/features/rules/RulesIntro.tsx
 #: src/features/rules/RulesPage.tsx
@@ -802,11 +803,11 @@ msgstr "Їхнє запрошення"
 
 #: src/features/pair/RemotePairing.tsx
 msgid "Their key changed during pairing. Someone may be in the middle. Nothing was saved — pair again side by side."
-msgstr "Їхній ключ змінився під час зв’язування. Посередині може бути хтось. Нічого не збережено — зв’яжіться ще раз, поруч."
+msgstr "Їхній ключ змінився під час зв’язування. Посередині може бути хтось. Нічого не збережено — зв’яжіться ще раз, поруч."
 
 #: src/features/pair/RemotePairing.tsx
 msgid "Their last message"
-msgstr "Їхнє останнє повідомлення"
+msgstr "Їхнє останнє повідомлення"
 
 #: src/features/pair/RemotePairing.tsx
 msgid "Their reply"
@@ -814,7 +815,7 @@ msgstr "Їхня відповідь"
 
 #: src/features/landing/TryIt.tsx
 msgid "These codes are computed live in your browser, exactly like the app will. Switch the scenario and watch them change every 30 seconds."
-msgstr "Ці коди обчислюються наживо у вашому браузері, так само як у застосунку. Перемкніть сценарій і подивіться, як вони змінюються кожні 30 секунд."
+msgstr "Ці коди обчислюються наживо у вашому браузері, так само як у застосунку. Перемкніть сценарій і подивіться, як вони змінюються кожні 30 секунд."
 
 #: src/features/pair/FinishPairing.tsx
 #: src/features/pair/PairDemo.tsx
@@ -827,15 +828,15 @@ msgstr "Збігаються"
 
 #: src/features/not-found/NotFoundPage.tsx
 msgid "This address doesn’t lead anywhere. The link may be old or mistyped."
-msgstr "Ця адреса нікуди не веде. Можливо, посилання застаріле або з помилкою."
+msgstr "Ця адреса нікуди не веде. Можливо, посилання застаріле або з помилкою."
 
 #: src/components/QrScanner/QrScanner.tsx
 msgid "This browser can’t use the camera here. Paste the text instead."
-msgstr "Цей браузер не може використати камеру тут. Вставте текст."
+msgstr "Цей браузер не може використати камеру тут. Вставте текст."
 
 #: src/features/pairs/MissingContact.tsx
 msgid "This contact isn’t on this device. It may have been removed, or the link came from another phone."
-msgstr "Цього контакту немає на цьому пристрої. Можливо, його видалили або посилання з іншого телефона."
+msgstr "Цього контакту немає на цьому пристрої. Можливо, його видалили або посилання з іншого телефона."
 
 #: src/features/check/CallerCheck.tsx
 msgid "This is probably not {name}"
@@ -843,23 +844,23 @@ msgstr "Схоже, це не {name}"
 
 #: src/features/pair/RemotePairing.tsx
 msgid "This message belongs to a different pairing. Ask for the reply to your invite."
-msgstr "Це повідомлення з іншого зв’язування. Попросіть відповідь на ваше запрошення."
+msgstr "Це повідомлення з іншого зв’язування. Попросіть відповідь на ваше запрошення."
 
 #: src/features/pair/RemotePairing.tsx
 msgid "This message is for a different step. Paste their newest message."
-msgstr "Це повідомлення для іншого кроку. Вставте їхнє найновіше повідомлення."
+msgstr "Це повідомлення для іншого кроку. Вставте їхнє найновіше повідомлення."
 
 #: src/features/pair/RemotePairing.tsx
 msgid "This message is from another version of Hushbind. Update the app on both phones."
-msgstr "Це повідомлення з іншої версії Hushbind. Оновіть застосунок на обох телефонах."
+msgstr "Це повідомлення з іншої версії Hushbind. Оновіть застосунок на обох телефонах."
 
 #: src/features/pair/RemotePairing.tsx
 msgid "This pairing took more than 10 minutes. Nothing was saved. Start again."
-msgstr "Це зв’язування тривало понад 10 хвилин. Нічого не збережено. Почніть знову."
+msgstr "Це зв’язування тривало понад 10 хвилин. Нічого не збережено. Почніть знову."
 
 #: src/features/rules/RulesIntro.tsx
 msgid "Three rules before your first call"
-msgstr "Три правила перед першим дзвінком"
+msgstr "Три правила перед першим дзвінком"
 
 #: src/features/contacts/InstallTip.tsx
 msgid "Tip"
@@ -867,11 +868,11 @@ msgstr "Порада"
 
 #: src/layout/FramedNotice.tsx
 msgid "To keep your codes safe, Hushbind only works in its own tab."
-msgstr "Щоб ваші коди були в безпеці, Hushbind працює лише у власній вкладці."
+msgstr "Щоб ваші коди були в безпеці, Hushbind працює лише у власній вкладці."
 
 #: src/features/pairs/VaultBoundary.tsx
 msgid "Try again"
-msgstr "Спробувати ще раз"
+msgstr "Спробувати ще раз"
 
 #: src/features/landing/TryIt.tsx
 #: src/features/pair/PairPage.tsx
@@ -880,7 +881,7 @@ msgstr "Спробуйте"
 
 #: src/features/pair/PairPage.tsx
 msgid "Try on this device"
-msgstr "Спробувати на цьому пристрої"
+msgstr "Спробувати на цьому пристрої"
 
 #: src/features/pair/PairPage.tsx
 msgid "Try pairing"
@@ -892,25 +893,25 @@ msgstr "Спробувати демо"
 
 #: src/features/landing/FinalCta.tsx
 msgid "Try the demo again"
-msgstr "Спробувати демо ще раз"
+msgstr "Спробувати демо ще раз"
 
 #. placeholder {0}: view.nameOnA
 #. placeholder {1}: view.nameOnB
 #: src/features/pair/PairDemo.tsx
 msgid "Try them: open “My code” on “{0}” — that is what phone A reads out. Then open “Check caller” on “{1}” and type it in."
-msgstr "Спробуйте: відкрийте «Мій код» для «{0}» — це те, що читає телефон A. Потім відкрийте «Перевірити дзвінок» для «{1}» і введіть його."
+msgstr "Спробуйте: відкрийте «Мій код» для «{0}» — це те, що читає телефон A. Потім відкрийте «Перевірити дзвінок» для «{1}» і введіть його."
 
 #: src/features/check/CallerCheck.tsx
 msgid "Type the 6 digits you hear."
-msgstr "Введіть 6 цифр, які чуєте."
+msgstr "Введіть 6 цифр, які чуєте."
 
 #: src/features/landing/WhyItWorks.tsx
 msgid "Unlike a fixed family password, a leaked code expires before anyone can reuse it."
-msgstr "На відміну від постійного сімейного пароля, код, що витік, застаріває раніше, ніж ним скористаються."
+msgstr "На відміну від постійного сімейного пароля, код, що витік, застаріває раніше, ніж ним скористаються."
 
 #: src/features/landing/HowItWorks.tsx
 msgid "Urgent money, secrecy, a new number — classic scam signs. Ask the caller: “What’s our code?” A real relative opens the app and reads it."
-msgstr "Термінові гроші, таємниця, новий номер — класичні ознаки шахрайства. Запитайте: «Який у нас код?» Справжній родич відкриє застосунок і прочитає його."
+msgstr "Термінові гроші, таємниця, новий номер — класичні ознаки шахрайства. Запитайте: «Який у нас код?» Справжній родич відкриє застосунок і прочитає його."
 
 #: src/features/pair/NameForm.tsx
 msgid "Use 1 to {MAX_NAME_LENGTH} characters for each name."
@@ -923,49 +924,49 @@ msgstr "Від 1 до {MAX_NAME_LENGTH} символів."
 
 #: src/features/landing/TryIt.tsx
 msgid "Voice-clone scam"
-msgstr "Шахрай із клонованим голосом"
+msgstr "Шахрай із клонованим голосом"
 
 #: src/features/pair/PairDemo.tsx
 msgid "Waiting for phone A."
-msgstr "Чекає на телефон A."
+msgstr "Чекає на телефон A."
 
 #: src/features/pair/PairDemo.tsx
 msgid "Waiting for phone B."
-msgstr "Чекає на телефон B."
+msgstr "Чекає на телефон B."
 
 #: src/features/pair/PairDemo.tsx
 msgid "Watch two phones pair, step by step, on this screen. You end up with two linked demo contacts to try “My code” and “Check caller”."
-msgstr "Подивіться, як два телефони зв’язуються крок за кроком на цьому екрані. У результаті отримаєте два зв’язані демо-контакти, щоб спробувати «Мій код» і «Перевірити дзвінок»."
+msgstr "Подивіться, як два телефони зв’язуються крок за кроком на цьому екрані. У результаті отримаєте два зв’язані демо-контакти, щоб спробувати «Мій код» і «Перевірити дзвінок»."
 
 #: src/features/landing/Privacy.tsx
 msgid "We can’t leak what we never have"
-msgstr "Ми не можемо злити те, чого в нас немає"
+msgstr "Ми не можемо злити те, чого в нас немає"
 
 #: src/features/landing/WhyItWorks.tsx
 #: src/layout/SiteHeader.tsx
 msgid "Why it works"
-msgstr "Чому це працює"
+msgstr "Чому це працює"
 
 #: src/features/landing/FinalCta.tsx
 msgid "Works on this device today"
-msgstr "Уже працює на цьому пристрої"
+msgstr "Уже працює на цьому пристрої"
 
 #. placeholder {0}: view.attemptsLeft
 #: src/features/check/CallerCheck.tsx
 msgid "Wrong code. {0, plural, one {# try left.} other {# tries left.}} Ask {name} to read it again, slowly."
-msgstr "Неправильний код. {0, plural, one {Залишилася # спроба.} few {Залишилося # спроби.} many {Залишилося # спроб.} other {Залишилося # спроби.}} Хай {name} прочитає його ще раз, повільно."
+msgstr "Неправильний код. {0, plural, one {Залишилася # спроба.} few {Залишилося # спроби.} many {Залишилося # спроб.} other {Залишилося # спроби.}} Хай {name} прочитає його ще раз, повільно."
 
 #: src/features/landing/WhyItWorks.tsx
 msgid "You and Mom share one code, you and your brother another. One lost phone exposes one pair, not the whole family."
-msgstr "У вас із мамою один код, із братом — інший. Загублений телефон розкриває одну пару, а не всю сім’ю."
+msgstr "У вас із мамою один код, із братом — інший. Загублений телефон розкриває одну пару, а не всю сім’ю."
 
 #: src/features/pair/PairPage.tsx
 msgid "You show an invite. Best side by side; a message works too."
-msgstr "Ви показуєте запрошення. Найкраще поруч; можна й повідомленням."
+msgstr "Ви показуєте запрошення. Найкраще поруч; можна й повідомленням."
 
 #: src/features/pair/FinishPairing.tsx
 msgid "Your check number"
-msgstr "Ваше контрольне число"
+msgstr "Ваше контрольне число"
 
 #: src/features/prove/ProvePage.tsx
 msgid "Your code"
@@ -977,11 +978,11 @@ msgstr "Ваш код для контакту «{name}»"
 
 #: src/features/landing/Hero.tsx
 msgid "Your code for Mom"
-msgstr "Ваш код для мами"
+msgstr "Ваш код для мами"
 
 #: src/features/rules/Rules.tsx
 msgid "Your code only on a call you started."
-msgstr "Ваш код — лише у дзвінку, який почали ви."
+msgstr "Ваш код — лише у дзвінку, який почали ви."
 
 #: src/features/pair/RemotePairing.tsx
 msgid "Your invite"

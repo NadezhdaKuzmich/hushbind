@@ -61,7 +61,7 @@ export function App() {
 
   return (
     <I18nProvider i18n={i18n}>
-      <SiteHeader />
+      <SiteHeader route={route} />
       <main id={MAIN_ID} tabIndex={-1}>
         <ClockWarning />
         <ErrorBoundary key={screenKey} fallback={() => <AppCrash />}>

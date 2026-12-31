@@ -1,5 +1,5 @@
 import userEvent from '@testing-library/user-event'
-import { act, renderAsync, screen } from './test/utils'
+import { act, renderAsync, screen, within } from './test/utils'
 import { App } from './App'
 import { getDemoKey } from './features/landing/demoKeys'
 import { scrollMocks } from './test/setup'
@@ -59,6 +59,24 @@ describe('App routing', () => {
     expect(await screen.findByRole('heading', { level: 1, name: 'Page not found' })).toBeVisible()
     expect(screen.queryByText(/hello/)).not.toBeInTheDocument()
     expect(screen.getByRole('link', { name: 'Go to the home page' })).toHaveAttribute('href', '#/')
+  })
+
+  it('header button opens the app from the landing, and leads home inside it', async () => {
+    await openAt('')
+    await screen.findAllByRole('group', { name: 'Code on your screen' })
+    const header = within(screen.getByRole('banner'))
+    expect(header.getByRole('link', { name: 'Open the app' })).toHaveAttribute('href', '#/app')
+
+    await navigate('#/app/rules')
+    const home = await header.findByRole('link', { name: 'My contacts' })
+    expect(home).toHaveAttribute('href', '#/app')
+    expect(home).not.toHaveAttribute('aria-current')
+
+    await navigate('#/app')
+    expect(header.getByRole('link', { name: 'My contacts' })).toHaveAttribute(
+      'aria-current',
+      'page',
+    )
   })
 
   it('skip link focuses main and leaves the URL alone', async () => {

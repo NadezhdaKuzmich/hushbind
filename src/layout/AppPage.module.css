@@ -3,11 +3,16 @@
   flex-direction: column;
   align-items: flex-start;
   gap: var(--space-5);
-  max-width: var(--app-column);
+  max-width: var(--container);
   min-height: 60vh;
   margin: 0 auto;
   /* Less air above the content on phones: the screen starts closer to the header */
   padding: clamp(var(--space-10), 8vw, var(--space-18)) var(--space-5) var(--space-22);
+}
+
+/* One content column, starting at the logo's left edge. :where() keeps it weak: a page can narrow a block */
+:where(.page > *) {
+  max-width: var(--app-column);
 }
 
 .back {
@@ -24,8 +29,16 @@
 
 .back:hover {
   color: var(--color-text);
-  text-decoration: underline;
-  text-underline-offset: 3px;
+}
+
+.backArrow {
+  display: inline-block;
+  transition: transform var(--duration-fast) var(--ease-out);
+}
+
+/* Hover: brighter text and the arrow nudges the way it points. No underline */
+.back:hover .backArrow {
+  transform: translateX(-3px);
 }
 
 .title {
@@ -36,6 +49,7 @@
 }
 
 .lead {
+  max-width: var(--measure);
   margin: 0;
   font-size: 17px;
   line-height: 1.6;

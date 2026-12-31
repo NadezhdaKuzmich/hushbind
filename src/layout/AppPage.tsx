@@ -25,7 +25,9 @@ export function AppPage({ title, lead, back, children }: AppPageProps) {
       {back && (
         <a className={styles.back} href={back.href}>
           {/* The arrow is decoration: the link's name is the label alone */}
-          <span aria-hidden="true">←</span>
+          <span aria-hidden="true" className={styles.backArrow}>
+            ←
+          </span>
           {back.label}
         </a>
       )}

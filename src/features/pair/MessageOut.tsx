@@ -34,7 +34,7 @@ export function MessageOut({ label, message }: MessageOutProps) {
   }
 
   return (
-    <div className={styles.box}>
+    <div className={[styles.box, styles.boxOut].join(' ')}>
       <p id={labelId} className={styles.label}>
         {label}
       </p>

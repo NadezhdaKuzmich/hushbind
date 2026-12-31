@@ -2,6 +2,7 @@ import { Trans, useLingui } from '@lingui/react/macro'
 import { useRef, useState } from 'react'
 import { usePairs } from '../pairs'
 import { ContactItem } from './ContactItem'
+import { InstallTip } from './InstallTip'
 import styles from './Contacts.module.css'
 
 /** Contacts from the vault. Suspends while the vault opens. */
@@ -31,11 +32,15 @@ export function ContactList() {
           </Trans>
         </p>
       ) : (
-        <ul className={styles.list}>
-          {pairs.map((pair) => (
-            <ContactItem key={pair.id} pair={pair} onRemoved={handleRemoved} />
-          ))}
-        </ul>
+        <>
+          <ul className={styles.list}>
+            {pairs.map((pair) => (
+              <ContactItem key={pair.id} pair={pair} onRemoved={handleRemoved} />
+            ))}
+          </ul>
+          {/* Only once there is something to keep: on a first visit it would be one box too many */}
+          <InstallTip />
+        </>
       )}
     </section>
   )

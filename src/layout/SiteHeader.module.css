@@ -7,12 +7,19 @@
   backdrop-filter: blur(12px);
 }
 
+/* Short screens (a phone on its side): a sticky header would take a fifth of the height */
+@media (max-height: 500px) {
+  .header {
+    position: static;
+  }
+}
+
 .inner {
   display: flex;
   align-items: center;
   gap: var(--space-6);
   max-width: var(--container);
-  min-height: 68px;
+  min-height: var(--header-height);
   margin: 0 auto;
   padding: 0 var(--space-5);
 }
@@ -68,6 +75,10 @@
   transform: none;
 }
 
+.cta {
+  white-space: nowrap;
+}
+
 @media (max-width: 760px) {
   .nav {
     display: none;
@@ -75,5 +86,23 @@
 
   .cta {
     margin-left: auto;
+  }
+}
+
+@media (max-width: 400px) {
+  .inner {
+    gap: var(--space-4);
+  }
+}
+
+/* The narrowest phones: the shield alone, so the button keeps one line in every language */
+@media (max-width: 359px) {
+  .logoText {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
   }
 }

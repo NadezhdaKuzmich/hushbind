@@ -11,6 +11,7 @@
   gap: var(--space-2);
   width: 100%;
   padding: var(--space-5);
+  max-width: var(--measure);
   border: 1px solid var(--color-warning-border);
   border-radius: var(--radius-lg);
   background: var(--color-warning-soft);
@@ -25,4 +26,10 @@
 .ruleText {
   margin: 0;
   line-height: 1.5;
+}
+
+/* Same width as the rule below: on a wide screen the timer would drift away from the digits */
+.code {
+  width: 100%;
+  max-width: var(--measure);
 }

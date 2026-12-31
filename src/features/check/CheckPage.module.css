@@ -29,7 +29,9 @@
 
 /* Big monospace digits: easy to compare with what you hear */
 .input {
-  flex: 1 1 200px;
+  /* As wide as six big digits, not the whole column; on a phone it shrinks to keep Check beside it */
+  flex: 1 1 10rem;
+  max-width: 16rem;
   min-width: 0;
   min-height: 56px;
   padding: 0 var(--space-4);
@@ -52,6 +54,7 @@
 }
 
 .tip {
+  max-width: var(--measure);
   margin: 0;
   padding: var(--space-4);
   border-left: 3px solid var(--color-warning);

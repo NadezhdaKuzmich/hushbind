@@ -45,9 +45,12 @@
   --space-18: 72px;
   --space-22: 88px;
 
-  --container: 1160px;
-  /* App screens: one readable column */
-  --app-column: 720px;
+  --container: 1240px;
+  /* App screens: the content column, left-aligned on the same grid as the header */
+  --app-column: 880px;
+  /* Running text stays readable however wide the column is */
+  --measure: 64ch;
+  --header-height: 68px;
   --touch-target: 48px;
 
   --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
