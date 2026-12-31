@@ -86,11 +86,39 @@ describe('Carousel', () => {
     expect(timer()).toHaveAttribute('data-timer', 'running')
   })
 
-  it('a dot starts its slide with a fresh bar', async () => {
+  it.each([
+    ['an arrow', () => userEvent.click(screen.getByRole('button', { name: 'Next slide' }))],
+    ['a bar', () => userEvent.click(screen.getByRole('button', { name: 'Slide 2: Call' }))],
+    [
+      'a swipe',
+      () => {
+        const viewport = screen.getByText('Pair once').closest('[aria-live]')
+        if (!viewport) throw new Error('No viewport')
+        fireEvent.pointerDown(viewport, { clientX: 200 })
+        fireEvent.pointerUp(viewport, { clientX: 100 })
+        return Promise.resolve()
+      },
+    ],
+  ])('%s stops the slide show and lights the chosen bar in full', async (_way, move) => {
+    render(<Carousel slides={SLIDES} label="How it works" />)
+    await act(move)
+    expect(current()).toHaveAccessibleName('Slide 2: Call')
+    // No timer on it: the bar is simply full, the icon offers to start again
+    expect(timer()).toBeNull()
+    expect(screen.getByRole('button', { name: 'Start automatic slide show' })).toBeInTheDocument()
+  })
+
+  it('starts again from the chosen slide with a fresh bar', async () => {
     render(<Carousel slides={SLIDES} label="How it works" />)
     await userEvent.click(screen.getByRole('button', { name: 'Slide 3: Check' }))
+    await userEvent.click(screen.getByRole('button', { name: 'Start automatic slide show' }))
+    await userEvent.unhover(screen.getByRole('region', { name: 'How it works' }))
+    act(() => {
+      ;(document.activeElement as HTMLElement | null)?.blur()
+    })
     expect(current()).toHaveAccessibleName('Slide 3: Check')
-    // The timer is on the new dot only
+    expect(timer()).toHaveAttribute('data-timer', 'running')
+    // The timer is on the chosen bar only
     expect(
       screen
         .getAllByRole('button', { name: /^Slide/ })

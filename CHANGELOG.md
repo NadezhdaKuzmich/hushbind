@@ -95,3 +95,5 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), versions follo
 - “How it works” carousel: the step timer is the bar’s own animation, so the bar and the slide
   change stay in step. It holds while the carousel is off screen, under the pointer or in focus,
   starts fresh after a click on a bar, and Pause works from the first step.
+- Carousel arrows, bars and swipes stop the slide show: the icon turns to Start and the chosen
+  slide’s bar is lit in full (it used to stay empty, frozen at zero, while the icon said playing).

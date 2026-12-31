@@ -31,6 +31,8 @@ const SWIPE_THRESHOLD = 50
  * - Pause button comes first and is always visible (WCAG 2.2.2 Pause, Stop, Hide).
  * - Hover, keyboard focus and scrolling out of view hold the bar where it is; it goes on
  *   from there, never from zero. It never starts with reduced motion.
+ * - Arrows, bars and swipes stop the slide show (APG): the person took over. The icon turns
+ *   to Start, and the chosen slide's bar is full, like any slide with no timer on it.
  * - While rotating the region is `aria-live="off"`; when stopped it is `polite`,
  *   so manual changes are announced but automatic ones are not.
  * - Hidden slides are `inert`: links inside them can't be tabbed to.
@@ -46,6 +48,8 @@ export function Carousel({ slides, label, interval = 6000, autoPlay = true }: Ca
   // Once started, the bar stays a timer: pausing freezes it instead of filling it up
   const [timerOn, setTimerOn] = useState(autoPlay)
   const [userPaused, setUserPaused] = useState(!autoPlay)
+  // The slide whose bar was frozen by Stop; any other slide shows a full bar while stopped
+  const [frozenIndex, setFrozenIndex] = useState<number | null>(null)
   const [hovered, setHovered] = useState(false)
   const [focused, setFocused] = useState(false)
   const { ref: regionRef, inView } = useInView<HTMLElement>()
@@ -58,6 +62,19 @@ export function Carousel({ slides, label, interval = 6000, autoPlay = true }: Ca
 
   const goTo = (next: number) => {
     setIndex(((next % count) + count) % count)
+  }
+
+  /** A person picked the slide: stop the slide show instead of holding it frozen. */
+  const navigate = (next: number) => {
+    goTo(next)
+    setUserPaused(true)
+    setFrozenIndex(null)
+  }
+
+  const timerState = (i: number) => {
+    if (!timed || i !== index) return undefined
+    if (playing) return rotating ? 'running' : 'held'
+    return frozenIndex === index ? 'held' : undefined
   }
 
   const style = { '--carousel-interval': `${String(interval)}ms` } as CSSProperties
@@ -93,6 +110,7 @@ export function Carousel({ slides, label, interval = 6000, autoPlay = true }: Ca
             onClick={() => {
               setTimerOn(true)
               setUserPaused(playing)
+              setFrozenIndex(playing ? index : null)
             }}
           >
             <Icon name={playing ? 'pause' : 'play'} size={18} />
@@ -108,12 +126,12 @@ export function Carousel({ slides, label, interval = 6000, autoPlay = true }: Ca
               aria-current={i === index ? 'true' : undefined}
               aria-controls={`${id}-slides`}
               onClick={() => {
-                goTo(i)
+                navigate(i)
               }}
             >
               <span
                 className={styles.dotFill}
-                data-timer={timed && i === index ? (rotating ? 'running' : 'held') : undefined}
+                data-timer={timerState(i)}
                 onAnimationEnd={() => {
                   goTo(index + 1)
                 }}
@@ -128,7 +146,7 @@ export function Carousel({ slides, label, interval = 6000, autoPlay = true }: Ca
             aria-label={t`Previous slide`}
             aria-controls={`${id}-slides`}
             onClick={() => {
-              goTo(index - 1)
+              navigate(index - 1)
             }}
           >
             <Icon name="chevronLeft" size={18} />
@@ -139,7 +157,7 @@ export function Carousel({ slides, label, interval = 6000, autoPlay = true }: Ca
             aria-label={t`Next slide`}
             aria-controls={`${id}-slides`}
             onClick={() => {
-              goTo(index + 1)
+              navigate(index + 1)
             }}
           >
             <Icon name="chevronRight" size={18} />
@@ -160,7 +178,7 @@ export function Carousel({ slides, label, interval = 6000, autoPlay = true }: Ca
           if (start === null) return
           const delta = event.clientX - start
           if (Math.abs(delta) < SWIPE_THRESHOLD) return
-          goTo(delta < 0 ? index + 1 : index - 1)
+          navigate(delta < 0 ? index + 1 : index - 1)
         }}
       >
         <div className={styles.track} style={{ transform: `translateX(-${String(index * 100)}%)` }}>

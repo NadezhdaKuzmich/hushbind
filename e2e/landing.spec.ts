@@ -44,6 +44,18 @@ test.describe('landing', () => {
     await expect(bar).toHaveAttribute('data-timer', 'running')
   })
 
+  test('carousel arrows stop the slide show and light the chosen bar', async ({ page }) => {
+    await page.goto('/')
+    const carousel = page.getByRole('region', { name: 'How Hushbind works' })
+    await carousel.scrollIntoViewIfNeeded()
+    await carousel.getByRole('button', { name: 'Next slide' }).click()
+    await expect(carousel.getByRole('button', { name: 'Start automatic slide show' })).toBeVisible()
+    // Full bar, not a timer frozen at zero
+    const bar = carousel.locator('[aria-current="true"] > span')
+    await expect(bar).not.toHaveAttribute('data-timer')
+    await expect(bar).toHaveCSS('transform', 'matrix(1, 0, 0, 1, 0, 0)')
+  })
+
   test('carousel does not auto-rotate with reduced motion', async ({ page }) => {
     await page.emulateMedia({ reducedMotion: 'reduce' })
     await page.goto('/#how')
