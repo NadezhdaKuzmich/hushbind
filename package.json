@@ -17,7 +17,8 @@
     "e2e": "playwright test",
     "i18n:extract": "lingui extract --clean",
     "i18n:check": "lingui extract --clean && git diff --exit-code -- src/i18n/locales",
-    "check": "npm run format:check && npm run lint && npm run typecheck && npm test"
+    "check": "npm run format:check && npm run lint && npm run typecheck && npm test",
+    "icons": "node scripts/generate-icons.ts"
   },
   "dependencies": {
     "@fontsource/inter": "^6.0.1",

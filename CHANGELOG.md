@@ -65,6 +65,9 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), versions follo
   WCAG checks in both themes.
 - GitHub Actions: lint, type-check, coverage, audit, E2E, GitHub Pages deploy. Renovate config.
 - E2E: no text ends with a lone word on its last line at 320px, in English and Ukrainian.
+- “Open-source licenses” in the footer: the build writes `licenses.txt` with the licence of every
+  bundled package (fonts under OFL, jsQR under Apache-2.0, the rest MIT/ISC).
+- `npm run icons` regenerates the app icons from the logo.
 
 ### Changed
 
@@ -94,6 +97,8 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), versions follo
 - Headings wrap in balanced lines and text avoids a lone word on the last line. Ukrainian: short
   words stay with the next word and the last two words of a text stay together (no-break spaces
   in the catalog); two long headings shortened.
+- `SECURITY.md` describes stage 1 (the on-device app), not the stage 0 landing page.
+- CI: checkout doesn’t keep the token in `.git/config`, every job has a time limit.
 - Dependencies updated: everything within its range, plus Testing Library jest-dom 8 and
   Fontsource 6; `npm audit` finds nothing, dev tooling included. TypeScript 7 and ESLint 10 wait
   until typescript-eslint and jsx-a11y support them.

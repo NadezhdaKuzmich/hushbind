@@ -19,6 +19,12 @@
   margin: 0;
 }
 
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: var(--space-5);
+}
+
 .inner a {
   display: inline-flex;
   align-items: center;

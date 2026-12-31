@@ -84,6 +84,9 @@ export default defineConfig({
     sourcemap: false,
     // no data: URIs, so the CSP can stay strict
     assetsInlineLimit: 0,
+    // Licenses of every bundled package (MIT, ISC, Apache-2.0 for jsQR, OFL for the fonts):
+    // their terms ask for the notice to travel with the code. Linked from the footer.
+    license: { fileName: 'licenses.txt' },
   },
   test: {
     globals: true,

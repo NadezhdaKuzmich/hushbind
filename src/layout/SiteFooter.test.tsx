@@ -15,6 +15,14 @@ describe('SiteFooter', () => {
     expect(screen.queryByRole('link', { name: 'Source code' })).not.toBeInTheDocument()
   })
 
+  it('links to the licenses of the bundled code', () => {
+    render(<SiteFooter />)
+    expect(screen.getByRole('link', { name: 'Open-source licenses' })).toHaveAttribute(
+      'href',
+      '/licenses.txt',
+    )
+  })
+
   it('links to the repo in a new tab without leaking the opener', () => {
     config.REPO_URL = 'https://github.com/NadezhdaKuzmich/hushbind'
     render(<SiteFooter />)

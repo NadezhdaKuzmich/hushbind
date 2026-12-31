@@ -481,6 +481,10 @@ msgstr "Відкрити Hushbind у новій вкладці"
 msgid "Open the app"
 msgstr "Відкрити застосунок"
 
+#: src/layout/SiteFooter.tsx
+msgid "Open-source licenses"
+msgstr "Ліцензії відкритого коду"
+
 #: src/features/pairs/VaultBoundary.tsx
 msgid "Opening your contacts…"
 msgstr "Відкриваємо ваші контакти…"

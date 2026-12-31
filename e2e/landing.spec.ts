@@ -56,6 +56,16 @@ test.describe('landing', () => {
     await expect(bar).toHaveCSS('transform', 'matrix(1, 0, 0, 1, 0, 0)')
   })
 
+  test('footer links to the licenses of everything bundled', async ({ page }) => {
+    await page.goto('/')
+    const href = await page.getByRole('link', { name: 'Open-source licenses' }).getAttribute('href')
+    const response = await page.request.get(href ?? '')
+    expect(response.ok()).toBe(true)
+    const text = await response.text()
+    // The fonts' OFL and jsQR's Apache licence ask to travel with the code
+    for (const name of ['@fontsource/inter', 'jsqr', 'react']) expect(text).toContain(name)
+  })
+
   test('carousel does not auto-rotate with reduced motion', async ({ page }) => {
     await page.emulateMedia({ reducedMotion: 'reduce' })
     await page.goto('/#how')
