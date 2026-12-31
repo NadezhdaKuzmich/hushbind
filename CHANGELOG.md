@@ -133,6 +133,9 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), versions follo
 - “How it works” carousel: the step timer is the bar’s own animation, so the bar and the slide
   change stay in step. It holds while the carousel is off screen, under the pointer or in focus,
   starts fresh after a click on a bar, and Pause works from the first step.
+- “Try it” is in the header menu: the menu lists every section in page order (before, the demo
+  was only reachable by buttons). Menu items never break in two; below 900px, where the whole
+  menu doesn’t fit in every language, it hides as on phones.
 - The footer no longer jumps down while an app screen loads (Lighthouse layout shift 0.115 → 0
   on a phone): the page is at least one screen tall and the content area takes the rest.
 - “The three rules” link on Contacts has a 24px tap target (WCAG 2.5.8).

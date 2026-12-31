@@ -884,6 +884,7 @@ msgstr "Спробувати ще раз"
 
 #: src/features/landing/TryIt.tsx
 #: src/features/pair/PairPage.tsx
+#: src/layout/SiteHeader.tsx
 msgid "Try it"
 msgstr "Спробуйте"
 

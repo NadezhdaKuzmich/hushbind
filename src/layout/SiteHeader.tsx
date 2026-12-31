@@ -37,7 +37,11 @@ export function SiteHeader({ route }: SiteHeaderProps) {
           <Icon name="shield" size={26} />
           <span className={styles.logoText}>{APP_NAME}</span>
         </a>
+        {/* Same order as the sections on the page */}
         <nav aria-label={t`Main`} className={styles.nav}>
+          <a href="#try">
+            <Trans>Try it</Trans>
+          </a>
           <a href="#how">
             <Trans>How it works</Trans>
           </a>

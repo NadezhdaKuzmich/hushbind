@@ -883,6 +883,7 @@ msgstr "Try again"
 
 #: src/features/landing/TryIt.tsx
 #: src/features/pair/PairPage.tsx
+#: src/layout/SiteHeader.tsx
 msgid "Try it"
 msgstr "Try it"
 

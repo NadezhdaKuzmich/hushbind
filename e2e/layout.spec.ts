@@ -101,3 +101,31 @@ test('the footer sits at the bottom of a short screen, so it has nowhere to jump
   }))
   expect(footerBottom).toBeGreaterThanOrEqual(viewport - 1)
 })
+
+for (const locale of ['en-US', 'uk-UA']) {
+  test.describe(`header menu, ${locale}`, () => {
+    test.use({ locale })
+
+    test('fits in one row wherever it shows, and hides where it would not', async ({ page }) => {
+      await page.goto('/')
+      // By place, not by name: the name is translated
+      const menu = page.locator('header nav')
+      await page.setViewportSize({ width: 899, height: 800 })
+      await expect(menu).toBeHidden()
+      for (const width of [900, 1024, 1280]) {
+        await page.setViewportSize({ width, height: 800 })
+        await expect(menu).toBeVisible()
+        const fits = await page.evaluate(() => {
+          const nav = document.querySelector('header nav')
+          const button = nav?.nextElementSibling
+          if (!nav || !button) return false
+          const oneLine = [...nav.children].every(
+            (link) => link.getBoundingClientRect().height <= 49,
+          )
+          return oneLine && nav.getBoundingClientRect().right <= button.getBoundingClientRect().left
+        })
+        expect(fits, `menu at ${String(width)}px`).toBe(true)
+      }
+    })
+  })
+}
