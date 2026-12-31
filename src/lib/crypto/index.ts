@@ -13,6 +13,6 @@ export type { InitiatorState, PairingResult, PairingRole, ResponderState } from 
 export { generateVaultKey, open, seal } from './vault'
 export type { Sealed } from './vault'
 export { createVerifier } from './verifier'
-export type { CheckResult, Verifier, VerifierOptions } from './verifier'
+export type { CheckResult, Verifier, VerifierOptions, VerifierState } from './verifier'
 export { decodeMessage, encodeMessage, sessionTag, WireError } from './wire'
 export type { WireErrorReason, WireMessage } from './wire'

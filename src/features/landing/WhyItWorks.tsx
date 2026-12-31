@@ -20,10 +20,11 @@ export function WhyItWorks() {
         }
       />
       <div className={styles.grid}>
-        <Card icon="clock" title={<Trans>Overheard? Useless in 30 s</Trans>}>
+        <Card icon="clock" title={<Trans>Overheard? Useless within a minute</Trans>}>
           <p>
             <Trans>
-              Unlike a fixed family password, a leaked code expires before anyone can reuse it.
+              Unlike a fixed family password, a leaked code stops working within a minute, and a
+              code that was already checked won’t pass a second time.
             </Trans>
           </p>
         </Card>

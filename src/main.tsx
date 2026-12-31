@@ -8,7 +8,7 @@ import './styles/global.css'
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import { App } from './App'
-import { activateLocale, detectLocale } from './i18n/locale'
+import { activateLocaleOrDefault, detectLocale } from './i18n/locale'
 import { FramedNotice, isFramed } from './layout/FramedNotice'
 import { registerServiceWorker } from './registerServiceWorker'
 
@@ -28,7 +28,7 @@ async function start(): Promise<void> {
   if (!root) throw new Error('#root element is missing in index.html')
 
   // Load messages before the first render: no flash of untranslated ids
-  await activateLocale(detectLocale(readSavedLocale(), navigator.languages))
+  await activateLocaleOrDefault(detectLocale(readSavedLocale(), navigator.languages))
 
   const framed = isFramed()
   createRoot(root).render(

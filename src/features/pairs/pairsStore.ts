@@ -6,6 +6,7 @@ import {
   type Verifier,
 } from '../../lib/crypto'
 import { pairSecretBytes, type Pair, type VaultStore } from '../../lib/store'
+import { clearCheckState, loadCheckState, saveCheckState } from './checkState'
 
 /**
  * The list of pairs for React: loads once, then pushes every change to subscribers.
@@ -31,8 +32,8 @@ export interface PairsStore {
    */
   keysFor: (pair: Pair) => Promise<DirectionalKeys>
   /**
-   * The caller check for a pair. One per pair for the whole session, so leaving the screen
-   * doesn't reset the attempt count or the lock. Synchronous: the key comes from `keysFor`.
+   * The caller check for a pair. One per pair, its state saved, so neither leaving the screen
+   * nor reloading resets the attempt count or the lock. Synchronous: the key comes from `keysFor`.
    */
   verifierFor: (pairId: string, checkKey: CryptoKey) => Verifier
 }
@@ -121,7 +122,13 @@ export function createPairsStore(
   function verifierFor(pairId: string, checkKey: CryptoKey): Verifier {
     let verifier = verifiers.get(pairId)
     if (!verifier) {
-      verifier = createVerifier(checkKey)
+      const state = loadCheckState(pairId)
+      verifier = createVerifier(checkKey, {
+        ...(state && { state }),
+        onChange: (next) => {
+          saveCheckState(pairId, next)
+        },
+      })
       verifiers.set(pairId, verifier)
     }
     return verifier
@@ -150,9 +157,10 @@ export function createPairsStore(
     rename: (id, name) => change((store) => store.renamePair(id, name)),
     remove: async (id) => {
       await change((store) => store.removePair(id))
-      // A removed pair's keys must not outlive it in memory
+      // A removed pair's keys must not outlive it in memory, nor its check state in storage
       keys.delete(id)
       verifiers.delete(id)
+      clearCheckState(id)
     },
     keysFor,
     verifierFor,

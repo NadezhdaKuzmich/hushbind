@@ -120,6 +120,20 @@ describe('CheckPage', () => {
     expect(screen.getByRole('textbox', { name: 'Code you hear' })).toHaveFocus()
   })
 
+  it('refuses the same code twice and asks for the next one, without spending a try', async () => {
+    await renderCheck()
+    const code = await codeFrom('responder')
+    await submit(code)
+    await screen.findByRole('heading', { name: 'Code matches' })
+    await userEvent.click(screen.getByRole('button', { name: 'Check again' }))
+    await submit(code)
+    expect(await screen.findByRole('alert')).toHaveTextContent(
+      'This code was already checked. Ask Mom for the next one',
+    )
+    await submit(await wrongCode())
+    expect(await screen.findByRole('alert')).toHaveTextContent('2 tries left')
+  })
+
   it('handles a contact that is not on this device', async () => {
     await renderCheck({ pairId: 'missing-id' })
     expect(screen.queryByRole('textbox')).not.toBeInTheDocument()

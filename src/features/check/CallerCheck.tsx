@@ -19,6 +19,7 @@ type View =
   | { step: 'ask' }
   | { step: 'invalid' }
   | { step: 'mismatch'; attemptsLeft: number }
+  | { step: 'reused' }
   | { step: 'match' }
   | { step: 'locked'; unlocksAt: number }
 
@@ -30,6 +31,8 @@ function toView(result: CheckResult): View {
       return { step: 'match' }
     case 'invalid':
       return { step: 'invalid' }
+    case 'reused':
+      return { step: 'reused' }
     case 'mismatch':
       return { step: 'mismatch', attemptsLeft: result.attemptsLeft }
     case 'locked':
@@ -132,6 +135,10 @@ export function CallerCheck({ pair }: { pair: Pair }) {
   const feedback =
     view.step === 'invalid' ? (
       <Trans>Type the 6 digits you hear.</Trans>
+    ) : view.step === 'reused' ? (
+      <Trans>
+        This code was already checked. Ask {name} for the next one: it changes every 30 seconds.
+      </Trans>
     ) : view.step === 'mismatch' ? (
       <Trans>
         Wrong code. <Plural value={view.attemptsLeft} one="# try left." other="# tries left." /> Ask{' '}

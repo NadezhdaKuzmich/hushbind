@@ -19,6 +19,31 @@ describe('createVerifier', () => {
     })
   })
 
+  it('accepts a code only once, without spending a try (RFC 6238 §5.2)', async () => {
+    const { key, check, good } = await setup()
+    await expect(check(good, NOW)).resolves.toEqual({ status: 'match' })
+    await expect(check(good, NOW + 5)).resolves.toEqual({ status: 'reused' })
+    // The next code works as usual
+    await expect(check(await totp(key, NOW + 30), NOW + 30)).resolves.toEqual({
+      status: 'match',
+    })
+  })
+
+  it('starts from a saved state and reports every change', async () => {
+    const key = await importSecret(new Uint8Array(32).fill(7))
+    const onChange = vi.fn()
+    const { check } = createVerifier(key, {
+      state: { failures: 2, lockedAt: null, lastAcceptedStep: null },
+      onChange,
+    })
+    await expect(check('000000', NOW)).resolves.toEqual({ status: 'locked', unlocksAt: NOW + 300 })
+    expect(onChange).toHaveBeenLastCalledWith({
+      failures: 3,
+      lockedAt: NOW,
+      lastAcceptedStep: null,
+    })
+  })
+
   it('counts down and locks after 3 wrong codes (T1)', async () => {
     const { check, good, bad } = await setup()
     await expect(check(bad, NOW)).resolves.toEqual({ status: 'mismatch', attemptsLeft: 2 })

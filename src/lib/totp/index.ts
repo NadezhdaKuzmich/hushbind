@@ -8,6 +8,6 @@ export {
   secondsRemaining,
   timeStep,
   totp,
-  verifyTotp,
+  matchTotp,
 } from './totp'
 export type { TotpOptions } from './totp'

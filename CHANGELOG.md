@@ -113,6 +113,14 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), versions follo
   of the whole `<main>`.
 - Pairing messages to copy show in full instead of cutting the last line in half (where the
   browser supports `field-sizing`).
+- A checked code is accepted only once (RFC 6238 §5.2): the same code typed again asks for the
+  next one and doesn’t spend a try.
+- The caller check keeps its tries, lock and last accepted code over a reload (saved per pair,
+  no secrets), so “restart the app” doesn’t give a scammer three fresh guesses (threat model T1).
+- Landing: “Overheard? Useless within a minute” instead of “in 30 s”. With the ±1 window a code
+  stays valid up to a minute, so the old claim promised more than the app does.
+- A catalog that fails to download on the first visit no longer leaves a blank page: the app
+  opens in English.
 - “How it works” carousel: the step timer is the bar’s own animation, so the bar and the slide
   change stay in step. It holds while the carousel is off screen, under the pointer or in focus,
   starts fresh after a click on a bar, and Pause works from the first step.

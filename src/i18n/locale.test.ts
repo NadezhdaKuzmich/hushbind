@@ -1,4 +1,4 @@
-import { detectLocale } from './locale'
+import { activateLocaleOrDefault, detectLocale, i18n } from './locale'
 
 describe('detectLocale', () => {
   it('prefers the saved choice', () => {
@@ -21,5 +21,19 @@ describe('detectLocale', () => {
 
   it('falls back to English', () => {
     expect(detectLocale(null, ['pl-PL', 'de-DE'])).toBe('en')
+  })
+})
+
+describe('activateLocaleOrDefault', () => {
+  it('opens in English when the Ukrainian catalog fails to download', async () => {
+    await activateLocaleOrDefault('uk', () => Promise.reject(new TypeError('Failed to fetch')))
+    expect(i18n.locale).toBe('en')
+    expect(document.documentElement.lang).toBe('en')
+  })
+
+  it('still fails when even English is missing: nothing to fall back to', async () => {
+    await expect(
+      activateLocaleOrDefault('en', () => Promise.reject(new TypeError('Failed to fetch'))),
+    ).rejects.toThrow('Failed to fetch')
   })
 })

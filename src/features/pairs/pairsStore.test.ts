@@ -107,6 +107,26 @@ describe('createPairsStore', () => {
     expect(store.verifierFor(mom.id, checkKey)).not.toBe(verifier)
   })
 
+  it('keeps the lock after a reload, and forgets it when the pair is removed', async () => {
+    const name = `pairs-reload-${String(++dbCounter)}`
+    const openShared = async () => VaultStore.open(await openDb(name))
+    const before = createPairsStore(openShared)
+    const mom = await before.add('Mom', RESULT)
+    const verifier = before.verifierFor(mom.id, (await before.keysFor(mom)).checkKey)
+    const now = Date.now() / 1000
+    for (let i = 0; i < 3; i++) await verifier.check('000000', now)
+    expect(verifier.lockedUntil(now)).not.toBeNull()
+
+    // A new store is what a reload gives: same storage, nothing in memory
+    const after = createPairsStore(openShared)
+    await after.load()
+    const { checkKey } = await after.keysFor(mom)
+    expect(after.verifierFor(mom.id, checkKey).lockedUntil(now)).not.toBeNull()
+
+    await after.remove(mom.id)
+    expect(localStorage.length).toBe(0)
+  })
+
   it('shows changes made in another tab', async () => {
     const name = `pairs-tabs-${String(++dbCounter)}`
     const openShared = async () => VaultStore.open(await openDb(name))

@@ -70,14 +70,15 @@ export function totp(
 /**
  * Checks a spoken code against the current window and its neighbours (±window steps).
  * The window covers clock drift between phones and the time it takes to say the code.
+ * Returns the time step that matched, or `null`: a verifier keeps it to refuse the same code twice.
  * Comparison is over all candidates, so timing does not reveal which window matched.
  */
-export async function verifyTotp(
+export async function matchTotp(
   key: CryptoKey,
   candidate: string,
   unixSeconds: number,
   options: TotpOptions & { window?: number } = {},
-): Promise<boolean> {
+): Promise<number | null> {
   const { window = 1, ...rest } = options
   const step = timeStep(unixSeconds, rest.period)
   const period = rest.period ?? PERIOD_SECONDS
@@ -86,10 +87,10 @@ export async function verifyTotp(
     checks.push(totp(key, (step + delta) * period, rest))
   }
   const codes = await Promise.all(checks)
-  let matched = false
-  for (const code of codes) {
-    if (constantTimeEqual(code, candidate)) matched = true
-  }
+  let matched: number | null = null
+  codes.forEach((code, index) => {
+    if (constantTimeEqual(code, candidate)) matched = step - window + index
+  })
   return matched
 }
 

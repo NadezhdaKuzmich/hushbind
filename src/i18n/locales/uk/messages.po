@@ -494,8 +494,8 @@ msgid "Other ways to pair"
 msgstr "Інші способи зв’язування"
 
 #: src/features/landing/WhyItWorks.tsx
-msgid "Overheard? Useless in 30 s"
-msgstr "Підслухали? За 30 с код уже марний"
+msgid "Overheard? Useless within a minute"
+msgstr "Підслухали? За хвилину код уже марний"
 
 #: src/features/not-found/NotFoundPage.tsx
 msgid "Page not found"
@@ -834,6 +834,10 @@ msgstr "Ця адреса нікуди не веде. Можливо, поси�
 msgid "This browser can’t use the camera here. Paste the text instead."
 msgstr "Цей браузер не може використати камеру тут. Вставте текст."
 
+#: src/features/check/CallerCheck.tsx
+msgid "This code was already checked. Ask {name} for the next one: it changes every 30 seconds."
+msgstr "Цей код уже перевірено. Хай {name} прочитає наступний: код змінюється кожні 30 секунд."
+
 #: src/features/pairs/MissingContact.tsx
 msgid "This contact isn’t on this device. It may have been removed, or the link came from another phone."
 msgstr "Цього контакту немає на цьому пристрої. Можливо, його видалили або посилання з іншого телефона."
@@ -906,8 +910,8 @@ msgid "Type the 6 digits you hear."
 msgstr "Введіть 6 цифр, які чуєте."
 
 #: src/features/landing/WhyItWorks.tsx
-msgid "Unlike a fixed family password, a leaked code expires before anyone can reuse it."
-msgstr "На відміну від постійного сімейного пароля, код, що витік, застаріває раніше, ніж ним скористаються."
+msgid "Unlike a fixed family password, a leaked code stops working within a minute, and a code that was already checked won’t pass a second time."
+msgstr "На відміну від постійного сімейного пароля, код, що витік, перестає діяти за хвилину, а вже перевірений код удруге не пройде."
 
 #: src/features/landing/HowItWorks.tsx
 msgid "Urgent money, secrecy, a new number — classic scam signs. Ask the caller: “What’s our code?” A real relative opens the app and reads it."

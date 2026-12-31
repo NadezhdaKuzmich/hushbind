@@ -493,8 +493,8 @@ msgid "Other ways to pair"
 msgstr "Other ways to pair"
 
 #: src/features/landing/WhyItWorks.tsx
-msgid "Overheard? Useless in 30 s"
-msgstr "Overheard? Useless in 30 s"
+msgid "Overheard? Useless within a minute"
+msgstr "Overheard? Useless within a minute"
 
 #: src/features/not-found/NotFoundPage.tsx
 msgid "Page not found"
@@ -833,6 +833,10 @@ msgstr "This address doesn’t lead anywhere. The link may be old or mistyped."
 msgid "This browser can’t use the camera here. Paste the text instead."
 msgstr "This browser can’t use the camera here. Paste the text instead."
 
+#: src/features/check/CallerCheck.tsx
+msgid "This code was already checked. Ask {name} for the next one: it changes every 30 seconds."
+msgstr "This code was already checked. Ask {name} for the next one: it changes every 30 seconds."
+
 #: src/features/pairs/MissingContact.tsx
 msgid "This contact isn’t on this device. It may have been removed, or the link came from another phone."
 msgstr "This contact isn’t on this device. It may have been removed, or the link came from another phone."
@@ -905,8 +909,8 @@ msgid "Type the 6 digits you hear."
 msgstr "Type the 6 digits you hear."
 
 #: src/features/landing/WhyItWorks.tsx
-msgid "Unlike a fixed family password, a leaked code expires before anyone can reuse it."
-msgstr "Unlike a fixed family password, a leaked code expires before anyone can reuse it."
+msgid "Unlike a fixed family password, a leaked code stops working within a minute, and a code that was already checked won’t pass a second time."
+msgstr "Unlike a fixed family password, a leaked code stops working within a minute, and a code that was already checked won’t pass a second time."
 
 #: src/features/landing/HowItWorks.tsx
 msgid "Urgent money, secrecy, a new number — classic scam signs. Ask the caller: “What’s our code?” A real relative opens the app and reads it."

@@ -5,7 +5,7 @@ import {
   secondsRemaining,
   timeStep,
   totp,
-  verifyTotp,
+  matchTotp,
 } from './totp'
 
 // RFC 6238 Appendix B, SHA-256 seed (32 ASCII bytes)
@@ -44,18 +44,18 @@ describe('totp', () => {
   })
 })
 
-describe('verifyTotp', () => {
-  it('accepts the previous window (drift) and rejects older ones', async () => {
+describe('matchTotp', () => {
+  it('accepts the previous window (drift), says which step matched and rejects older ones', async () => {
     const key = await importSecret(RFC_SECRET)
     const previous = await totp(key, 1000 - 30)
     const older = await totp(key, 1000 - 90)
-    await expect(verifyTotp(key, previous, 1000)).resolves.toBe(true)
-    await expect(verifyTotp(key, older, 1000)).resolves.toBe(false)
+    await expect(matchTotp(key, previous, 1000)).resolves.toBe(timeStep(1000) - 1)
+    await expect(matchTotp(key, older, 1000)).resolves.toBeNull()
   })
 
   it('rejects a wrong code', async () => {
     const key = await importSecret(RFC_SECRET)
-    await expect(verifyTotp(key, '000000', 1000)).resolves.toBe(false)
+    await expect(matchTotp(key, '000000', 1000)).resolves.toBeNull()
   })
 })
 
