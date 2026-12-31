@@ -5,6 +5,6 @@
  */
 
 /** Source repository. CI sets it from the GitHub repository URL; empty locally hides the link. */
-export const REPO_URL: string = import.meta.env.VITE_REPO_URL ?? ''
+export const REPO_URL = import.meta.env.VITE_REPO_URL ?? ''
 
 export const APP_NAME = 'Hushbind'

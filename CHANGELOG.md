@@ -94,6 +94,9 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), versions follo
 - Headings wrap in balanced lines and text avoids a lone word on the last line. Ukrainian: short
   words stay with the next word and the last two words of a text stay together (no-break spaces
   in the catalog); two long headings shortened.
+- Dependencies updated: everything within its range, plus Testing Library jest-dom 8 and
+  Fontsource 6; `npm audit` finds nothing, dev tooling included. TypeScript 7 and ESLint 10 wait
+  until typescript-eslint and jsx-a11y support them.
 
 ### Fixed
 
