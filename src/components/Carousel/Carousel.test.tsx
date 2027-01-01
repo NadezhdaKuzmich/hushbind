@@ -111,13 +111,14 @@ describe('Carousel', () => {
   it('starts again from the chosen slide with a fresh bar', async () => {
     render(<Carousel slides={SLIDES} label="How it works" />)
     await userEvent.click(screen.getByRole('button', { name: 'Slide 3: Check' }))
+    // The pointer stays on Start, over the carousel: it still runs at once
     await userEvent.click(screen.getByRole('button', { name: 'Start automatic slide show' }))
-    await userEvent.unhover(screen.getByRole('region', { name: 'How it works' }))
-    act(() => {
-      ;(document.activeElement as HTMLElement | null)?.blur()
-    })
     expect(current()).toHaveAccessibleName('Slide 3: Check')
     expect(timer()).toHaveAttribute('data-timer', 'running')
+    // Leaving and coming back holds it again
+    await userEvent.unhover(screen.getByRole('region', { name: 'How it works' }))
+    await userEvent.hover(screen.getByRole('region', { name: 'How it works' }))
+    expect(timer()).toHaveAttribute('data-timer', 'held')
     // The timer is on the chosen bar only
     expect(
       screen

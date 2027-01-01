@@ -54,6 +54,11 @@ test.describe('landing', () => {
     const bar = carousel.locator('[aria-current="true"] > span')
     await expect(bar).not.toHaveAttribute('data-timer')
     await expect(bar).toHaveCSS('transform', 'matrix(1, 0, 0, 1, 0, 0)')
+
+    // Start, with the pointer still on the button: it runs at once
+    await carousel.getByRole('button', { name: 'Start automatic slide show' }).click()
+    await expect(carousel.locator('[data-timer]')).toHaveAttribute('data-timer', 'running')
+    await expect(carousel.getByRole('button', { name: 'Stop automatic slide show' })).toBeVisible()
   })
 
   test('footer links to the licenses of everything bundled', async ({ page }) => {

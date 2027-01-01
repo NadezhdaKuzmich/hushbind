@@ -33,6 +33,8 @@ const SWIPE_THRESHOLD = 50
  *   from there, never from zero. It never starts with reduced motion.
  * - Arrows, bars and swipes stop the slide show (APG): the person took over. The icon turns
  *   to Start, and the chosen slide's bar is full, like any slide with no timer on it.
+ * - Start runs at once, though the pointer is over the carousel: holds come back on the next
+ *   hover or focus.
  * - While rotating the region is `aria-live="off"`; when stopped it is `polite`,
  *   so manual changes are announced but automatic ones are not.
  * - Hidden slides are `inert`: links inside them can't be tabbed to.
@@ -111,6 +113,12 @@ export function Carousel({ slides, label, interval = 6000, autoPlay = true }: Ca
               setTimerOn(true)
               setUserPaused(playing)
               setFrozenIndex(playing ? index : null)
+              // Start means start now: the pointer and focus are on this very button,
+              // so the hover and focus holds wait until they leave and come back
+              if (!playing) {
+                setHovered(false)
+                setFocused(false)
+              }
             }}
           >
             <Icon name={playing ? 'pause' : 'play'} size={18} />

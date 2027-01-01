@@ -141,3 +141,5 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), versions follo
 - “The three rules” link on Contacts has a 24px tap target (WCAG 2.5.8).
 - Carousel arrows, bars and swipes stop the slide show: the icon turns to Start and the chosen
   slide’s bar is lit in full (it used to stay empty, frozen at zero, while the icon said playing).
+- Carousel Start runs at once. The pointer is on the button, over the carousel, so the hover
+  hold kept it frozen and Start looked broken; holds come back on the next hover or focus.
