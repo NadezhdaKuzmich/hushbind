@@ -2,9 +2,11 @@ import { Trans, useLingui } from '@lingui/react/macro'
 import type { MouseEvent } from 'react'
 import { ButtonLink } from '../components/Button'
 import { Icon } from '../components/Icon'
+import { ThemeToggle } from '../components/ThemeToggle'
 import { APP_NAME } from '../config'
 import { MAIN_ID, toHref, type Route } from '../router'
 import styles from './SiteHeader.module.css'
+import { SiteMenu } from './SiteMenu'
 
 /**
  * Moves focus to `<main>` without touching the URL.
@@ -21,7 +23,8 @@ export interface SiteHeaderProps {
 }
 
 /**
- * Top bar: skip link, logo, in-page navigation, link into the app.
+ * Top bar: skip link, logo, in-page navigation, theme, link into the app.
+ * Where the full row doesn't fit (below 1100px), sections and theme move into the menu.
  * The skip link is the first focusable element so keyboard users can jump past the nav.
  */
 export function SiteHeader({ route }: SiteHeaderProps) {
@@ -52,6 +55,9 @@ export function SiteHeader({ route }: SiteHeaderProps) {
             <Trans>Privacy</Trans>
           </a>
         </nav>
+        <div className={styles.tools}>
+          <ThemeToggle />
+        </div>
         {/* The app is one click away from every page; inside it, this is the way home */}
         <ButtonLink
           href={toHref({ name: 'contacts' })}
@@ -61,6 +67,7 @@ export function SiteHeader({ route }: SiteHeaderProps) {
         >
           {inApp ? <Trans>My contacts</Trans> : <Trans>Open the app</Trans>}
         </ButtonLink>
+        <SiteMenu />
       </div>
     </header>
   )

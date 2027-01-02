@@ -10,7 +10,8 @@
 /* Short screens (a phone on its side): a sticky header would take a fifth of the height */
 @media (max-height: 500px) {
   .header {
-    position: static;
+    /* Still positioned: the phone menu hangs from it */
+    position: relative;
   }
 }
 
@@ -81,20 +82,16 @@
   white-space: nowrap;
 }
 
-/* Just above the cut: tighter, so the Ukrainian menu still fits in one row */
-@media (max-width: 1000px) {
-  .nav {
-    gap: 0;
-  }
-
-  .nav a {
-    padding: 0 var(--space-2);
-  }
+.tools {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
 }
 
-/* Below this the whole menu no longer fits in every language: hide it, as on phones */
-@media (max-width: 899px) {
-  .nav {
+/* The whole row fits in every language from 1100px (Ukrainian needs ~1000): below, the menu */
+@media (max-width: 1099px) {
+  .nav,
+  .tools {
     display: none;
   }
 
@@ -103,14 +100,19 @@
   }
 }
 
-@media (max-width: 400px) {
+/* Phones: the shield alone and tighter spacing, so the app button and the menu keep one row
+   in every language */
+@media (max-width: 419px) {
   .inner {
-    gap: var(--space-4);
+    gap: var(--space-2);
+    padding: 0 var(--space-4);
   }
-}
 
-/* The narrowest phones: the shield alone, so the button keeps one line in every language */
-@media (max-width: 359px) {
+  /* Over the button's own padding */
+  .inner .cta {
+    padding-inline: var(--space-3);
+  }
+
   .logoText {
     position: absolute;
     width: 1px;

@@ -103,28 +103,40 @@ test('the footer sits at the bottom of a short screen, so it has nowhere to jump
 })
 
 for (const locale of ['en-US', 'uk-UA']) {
-  test.describe(`header menu, ${locale}`, () => {
+  test.describe(`header, ${locale}`, () => {
     test.use({ locale })
 
-    test('fits in one row wherever it shows, and hides where it would not', async ({ page }) => {
-      await page.goto('/')
-      // By place, not by name: the name is translated
-      const menu = page.locator('header nav')
-      await page.setViewportSize({ width: 899, height: 800 })
-      await expect(menu).toBeHidden()
-      for (const width of [900, 1024, 1280]) {
-        await page.setViewportSize({ width, height: 800 })
-        await expect(menu).toBeVisible()
-        const fits = await page.evaluate(() => {
-          const nav = document.querySelector('header nav')
-          const button = nav?.nextElementSibling
-          if (!nav || !button) return false
-          const oneLine = [...nav.children].every(
-            (link) => link.getBoundingClientRect().height <= 49,
-          )
-          return oneLine && nav.getBoundingClientRect().right <= button.getBoundingClientRect().left
-        })
-        expect(fits, `menu at ${String(width)}px`).toBe(true)
+    test('keeps one row at every width: full from 1100px, with the menu below', async ({
+      page,
+    }) => {
+      for (const path of ['/', '/#/app']) {
+        await page.goto(path)
+        // By place, not by name: the names are translated
+        const sections = page.locator('header nav').first()
+        const menuButton = page.locator('header button[aria-expanded]')
+        for (const width of [320, 360, 390, 768, 1024, 1099, 1100, 1280, 1440]) {
+          await page.setViewportSize({ width, height: 800 })
+          const wide = width >= 1100
+          await expect(sections, `${path} ${String(width)}px`).toBeVisible({ visible: wide })
+          await expect(menuButton, `${path} ${String(width)}px`).toBeVisible({ visible: !wide })
+          const problem = await page.evaluate(() => {
+            const row = document.querySelector('header > div')
+            if (!row) return 'no header row'
+            if (row.scrollWidth > row.clientWidth) return 'overflows'
+            const boxes = [...row.children]
+              .map((element) => element.getBoundingClientRect())
+              .filter((box) => box.width > 0)
+              .sort((a, b) => a.left - b.left)
+            if (boxes.some((box, i) => i > 0 && box.left < (boxes[i - 1]?.right ?? 0))) {
+              return 'items overlap'
+            }
+            const tall = [...row.querySelectorAll('a, button')].some(
+              (element) => element.getBoundingClientRect().height > 49,
+            )
+            return tall ? 'an item breaks onto two lines' : null
+          })
+          expect(problem, `${path} at ${String(width)}px`).toBeNull()
+        }
       }
     })
   })

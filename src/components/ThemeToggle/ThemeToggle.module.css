@@ -1,0 +1,86 @@
+.toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--touch-target);
+  height: var(--touch-target);
+  border: 0;
+  border-radius: var(--radius-md);
+  background: transparent;
+  color: var(--color-text-soft);
+  cursor: pointer;
+}
+
+.toggle:hover {
+  background: var(--color-surface-raised);
+  color: var(--color-text);
+}
+
+/* Sun and moon: the hidden one turns away and shrinks */
+.icon {
+  overflow: visible;
+}
+
+.sun,
+.moon {
+  transform-box: view-box;
+  transform-origin: 12px 12px;
+  transition:
+    transform var(--duration-base) var(--ease-out),
+    opacity var(--duration-base) var(--ease-out);
+}
+
+.icon[data-show='light'] .moon,
+.icon[data-show='dark'] .sun {
+  opacity: 0;
+  transform: rotate(-90deg) scale(0.5);
+}
+
+.switchRow {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  width: 100%;
+  min-height: var(--touch-target);
+  padding: 0 var(--space-3);
+  border: 0;
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  color: var(--color-text);
+  font: inherit;
+  font-size: 16px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.track {
+  position: relative;
+  flex: none;
+  width: 40px;
+  height: 24px;
+  margin-left: auto;
+  border-radius: 12px;
+  background: var(--color-border);
+  transition: background var(--duration-fast) var(--ease-out);
+}
+
+.track::after {
+  content: '';
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--color-surface);
+  transition: transform var(--duration-fast) var(--ease-out);
+}
+
+.switchRow[aria-checked='true'] .track {
+  background: var(--color-accent);
+}
+
+.switchRow[aria-checked='true'] .track::after {
+  background: var(--color-bg);
+  transform: translateX(16px);
+}

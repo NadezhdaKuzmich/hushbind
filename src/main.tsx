@@ -10,6 +10,7 @@ import { createRoot } from 'react-dom/client'
 import { App } from './App'
 import { activateLocaleOrDefault, detectLocale } from './i18n/locale'
 import { FramedNotice, isFramed } from './layout/FramedNotice'
+import { initTheme } from './lib/theme'
 import { registerServiceWorker } from './registerServiceWorker'
 
 const LOCALE_STORAGE_KEY = 'hushbind:locale'
@@ -26,6 +27,9 @@ function readSavedLocale(): string | null {
 async function start(): Promise<void> {
   const root = document.getElementById('root')
   if (!root) throw new Error('#root element is missing in index.html')
+
+  // theme-init.js already put a saved theme on the page; this covers the device theme too
+  initTheme()
 
   // Load messages before the first render: no flash of untranslated ids
   await activateLocaleOrDefault(detectLocale(readSavedLocale(), navigator.languages))

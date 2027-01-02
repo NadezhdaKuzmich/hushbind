@@ -3,6 +3,7 @@ import '@testing-library/jest-dom/vitest'
 import 'fake-indexeddb/auto'
 import { i18n } from '@lingui/core'
 import { cleanup } from '@testing-library/react'
+import { resetThemeForTests } from '../lib/theme'
 
 // Tests read source messages, no catalog needed
 i18n.loadAndActivate({ locale: 'en', messages: {} })
@@ -68,6 +69,9 @@ afterEach(() => {
   window.history.replaceState(null, '', '/')
   // So does storage: "rules seen" in one test would hide them in the next
   localStorage.clear()
+  // And the theme: on the page and cached in its store
+  delete document.documentElement.dataset.theme
+  resetThemeForTests()
 })
 
 // Any console.error/warn fails the test: React warnings can't scroll by unnoticed

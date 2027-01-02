@@ -100,6 +100,19 @@ main:focus {
   }
 }
 
+/* Theme change: the new theme spreads as a circle (transition.ts), not the default cross-fade */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+/* While the theme switches, colours change at once: nothing fades a second time after the
+   circle. The sun and moon keep their turn. */
+:root[data-theme-switching] :not([data-theme-icon], [data-theme-icon] *) {
+  transition: none !important;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;

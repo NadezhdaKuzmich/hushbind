@@ -258,6 +258,10 @@ msgstr "Не вдалося видалити. Спробуйте ще раз."
 msgid "Couldn’t save. Try again."
 msgstr "Не вдалося зберегти. Спробуйте ще раз."
 
+#: src/components/ThemeToggle/ThemeToggle.tsx
+msgid "Dark theme"
+msgstr "Темна тема"
+
 #: src/features/pair/NameForm.tsx
 msgid "Demo phone A"
 msgstr "Демо-телефон A"
@@ -322,6 +326,7 @@ msgstr "Як працює Hushbind"
 #: src/features/landing/Hero.tsx
 #: src/features/landing/HowItWorks.tsx
 #: src/layout/SiteHeader.tsx
+#: src/layout/SiteMenu.tsx
 msgid "How it works"
 msgstr "Як це працює"
 
@@ -380,8 +385,13 @@ msgid "Made a key pair and a commitment: a hash of its public key. The key itsel
 msgstr "Створив пару ключів і зобов’язання: хеш свого публічного ключа. Сам ключ поки прихований."
 
 #: src/layout/SiteHeader.tsx
+#: src/layout/SiteMenu.tsx
 msgid "Main"
 msgstr "Основна"
+
+#: src/layout/SiteMenu.tsx
+msgid "Menu"
+msgstr "Меню"
 
 #: src/features/landing/Hero.tsx
 msgid "Mom’s code for you"
@@ -568,6 +578,7 @@ msgid "Previous slide"
 msgstr "Попередній слайд"
 
 #: src/layout/SiteHeader.tsx
+#: src/layout/SiteMenu.tsx
 msgid "Privacy"
 msgstr "Приватність"
 
@@ -764,6 +775,14 @@ msgstr "Крок {step} з 4."
 msgid "Stop automatic slide show"
 msgstr "Зупинити автоматичний показ слайдів"
 
+#: src/components/ThemeToggle/ThemeToggle.tsx
+msgid "Switch to dark theme"
+msgstr "Увімкнути темну тему"
+
+#: src/components/ThemeToggle/ThemeToggle.tsx
+msgid "Switch to light theme"
+msgstr "Увімкнути світлу тему"
+
 #: src/features/pair/RemotePairing.tsx
 msgid "That doesn’t look like a Hushbind pairing message. Copy all of it and try again."
 msgstr "Це не схоже на повідомлення для зв’язування Hushbind. Скопіюйте його повністю й спробуйте ще раз."
@@ -885,6 +904,7 @@ msgstr "Спробувати ще раз"
 #: src/features/landing/TryIt.tsx
 #: src/features/pair/PairPage.tsx
 #: src/layout/SiteHeader.tsx
+#: src/layout/SiteMenu.tsx
 msgid "Try it"
 msgstr "Спробуйте"
 
@@ -953,6 +973,7 @@ msgstr "Ми не можемо злити те, чого в нас немає
 
 #: src/features/landing/WhyItWorks.tsx
 #: src/layout/SiteHeader.tsx
+#: src/layout/SiteMenu.tsx
 msgid "Why it works"
 msgstr "Чому це працює"
 

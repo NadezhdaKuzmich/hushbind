@@ -257,6 +257,10 @@ msgstr "Couldn’t remove. Try again."
 msgid "Couldn’t save. Try again."
 msgstr "Couldn’t save. Try again."
 
+#: src/components/ThemeToggle/ThemeToggle.tsx
+msgid "Dark theme"
+msgstr "Dark theme"
+
 #: src/features/pair/NameForm.tsx
 msgid "Demo phone A"
 msgstr "Demo phone A"
@@ -321,6 +325,7 @@ msgstr "How Hushbind works"
 #: src/features/landing/Hero.tsx
 #: src/features/landing/HowItWorks.tsx
 #: src/layout/SiteHeader.tsx
+#: src/layout/SiteMenu.tsx
 msgid "How it works"
 msgstr "How it works"
 
@@ -379,8 +384,13 @@ msgid "Made a key pair and a commitment: a hash of its public key. The key itsel
 msgstr "Made a key pair and a commitment: a hash of its public key. The key itself stays hidden for now."
 
 #: src/layout/SiteHeader.tsx
+#: src/layout/SiteMenu.tsx
 msgid "Main"
 msgstr "Main"
+
+#: src/layout/SiteMenu.tsx
+msgid "Menu"
+msgstr "Menu"
 
 #: src/features/landing/Hero.tsx
 msgid "Mom’s code for you"
@@ -567,6 +577,7 @@ msgid "Previous slide"
 msgstr "Previous slide"
 
 #: src/layout/SiteHeader.tsx
+#: src/layout/SiteMenu.tsx
 msgid "Privacy"
 msgstr "Privacy"
 
@@ -763,6 +774,14 @@ msgstr "Step {step} of 4."
 msgid "Stop automatic slide show"
 msgstr "Stop automatic slide show"
 
+#: src/components/ThemeToggle/ThemeToggle.tsx
+msgid "Switch to dark theme"
+msgstr "Switch to dark theme"
+
+#: src/components/ThemeToggle/ThemeToggle.tsx
+msgid "Switch to light theme"
+msgstr "Switch to light theme"
+
 #: src/features/pair/RemotePairing.tsx
 msgid "That doesn’t look like a Hushbind pairing message. Copy all of it and try again."
 msgstr "That doesn’t look like a Hushbind pairing message. Copy all of it and try again."
@@ -884,6 +903,7 @@ msgstr "Try again"
 #: src/features/landing/TryIt.tsx
 #: src/features/pair/PairPage.tsx
 #: src/layout/SiteHeader.tsx
+#: src/layout/SiteMenu.tsx
 msgid "Try it"
 msgstr "Try it"
 
@@ -952,6 +972,7 @@ msgstr "We can’t leak what we never have"
 
 #: src/features/landing/WhyItWorks.tsx
 #: src/layout/SiteHeader.tsx
+#: src/layout/SiteMenu.tsx
 msgid "Why it works"
 msgstr "Why it works"
 

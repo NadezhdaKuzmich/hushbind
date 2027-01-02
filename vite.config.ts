@@ -46,7 +46,8 @@ function contentSecurityPolicy(): Plugin {
 
 /**
  * Builds src/sw/sw.ts into dist/sw.js (fixed name: the worker's URL must not change) and writes
- * precache.json — every JS/CSS file of this build — so the app works offline after one visit.
+ * precache.json — every JS/CSS file of this build and theme-init.js — so the app works offline
+ * after one visit.
  * Fonts are not precached: offline, the system font is fine.
  */
 function serviceWorker(): Plugin {
@@ -57,9 +58,13 @@ function serviceWorker(): Plugin {
       this.emitFile({ type: 'chunk', id: 'src/sw/sw.ts', fileName: 'sw.js' })
     },
     generateBundle(_options, bundle) {
-      const files = Object.keys(bundle).filter(
-        (name) => name.startsWith('assets/') && /\.(?:js|css)$/.test(name),
-      )
+      const files = [
+        ...Object.keys(bundle).filter(
+          (name) => name.startsWith('assets/') && /\.(?:js|css)$/.test(name),
+        ),
+        // From public/: not in the bundle, but index.html loads it before anything else
+        'theme-init.js',
+      ]
       this.emitFile({ type: 'asset', fileName: 'precache.json', source: JSON.stringify(files) })
     },
   }

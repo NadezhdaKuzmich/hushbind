@@ -64,11 +64,19 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), versions follo
 - Tests: Vitest + Testing Library + axe (52 tests), Playwright E2E on desktop and mobile with
   WCAG checks in both themes.
 - GitHub Actions: lint, type-check, coverage, audit, E2E, GitHub Pages deploy. Renovate config.
+- Light and dark theme switch: a button in the header, a switch in the phone menu. The first visit
+  follows the device (live, until a pick), the pick is saved. The new theme spreads as a circle
+  from the button (View Transitions; at once with reduced motion or in older browsers).
+  `theme-init.js` puts a saved theme on the page before the first paint: no flash.
+- Menu for phones and tablets (below 1100px): the page sections and the theme. Phones had no way
+  to jump to a section before.
 - E2E: no text ends with a lone word on its last line at 320px, in English and Ukrainian.
 - Tests: the pairing page (three ways in, Back for each mode); E2E: the footer sits at the bottom of
   a short screen.
 - CI: E2E in Safari’s engine (WebKit, iPhone 15 profile) as its own job. It doesn’t block the
   deploy until its first runs are green; locally it runs with `WEBKIT=1`.
+- The full header (sections, theme, app button) shows from 1100px, where it fits in every
+  language; below, the menu. Below 420px the logo is the shield alone.
 - “Open-source licenses” in the footer: the build writes `licenses.txt` with the licence of every
   bundled package (fonts under OFL, jsQR under Apache-2.0, the rest MIT/ISC).
 - `npm run icons` regenerates the app icons from the logo.
@@ -134,8 +142,7 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), versions follo
   change stay in step. It holds while the carousel is off screen, under the pointer or in focus,
   starts fresh after a click on a bar, and Pause works from the first step.
 - “Try it” is in the header menu: the menu lists every section in page order (before, the demo
-  was only reachable by buttons). Menu items never break in two; below 900px, where the whole
-  menu doesn’t fit in every language, it hides as on phones.
+  was only reachable by buttons). Menu items never break in two.
 - The footer no longer jumps down while an app screen loads (Lighthouse layout shift 0.115 → 0
   on a phone): the page is at least one screen tall and the content area takes the rest.
 - “The three rules” link on Contacts has a 24px tap target (WCAG 2.5.8).
