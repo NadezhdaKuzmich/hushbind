@@ -1,13 +1,14 @@
 import { Trans, useLingui } from '@lingui/react/macro'
 import { useEffect, useId, useRef, useState } from 'react'
+import { LanguageChoice } from '../components/LanguageMenu'
 import { ThemeSwitch } from '../components/ThemeToggle'
 import styles from './SiteMenu.module.css'
 
 /** Where the full header fits in every language: from here on the menu is not needed. */
-const WIDE_QUERY = '(min-width: 1100px)'
+const WIDE_QUERY = '(min-width: 1200px)'
 
 /**
- * The menu for phones and tablets: the page sections and the theme.
+ * The menu for phones and tablets: the page sections, the language and the theme.
  * A disclosure, not a dialog: focus stays on the button, Tab goes on into the panel.
  * Closes on Escape (focus back on the button), on a section link, when focus leaves it,
  * and when the screen grows wide enough for the full header.
@@ -92,6 +93,7 @@ export function SiteMenu() {
               <Trans>Privacy</Trans>
             </a>
           </nav>
+          <LanguageChoice />
           <ThemeSwitch />
         </div>
       )}

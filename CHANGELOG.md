@@ -68,20 +68,24 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), versions follo
   follows the device (live, until a pick), the pick is saved. The new theme spreads as a circle
   from the button (View Transitions; at once with reduced motion or in older browsers).
   `theme-init.js` puts a saved theme on the page before the first paint: no flash.
-- Menu for phones and tablets (below 1100px): the page sections and the theme. Phones had no way
-  to jump to a section before.
+- Language menu: English and Ukrainian by their own names, the current one on top and checked
+  (a menu in the header, a radio group in the phone menu). The device language is the default,
+  a pick is saved and applies at once, `<html lang>` included.
+- Menu for phones and tablets (below 1200px): the page sections, the language and the theme.
+  Phones had no way to jump to a section before.
 - E2E: no text ends with a lone word on its last line at 320px, in English and Ukrainian.
 - Tests: the pairing page (three ways in, Back for each mode); E2E: the footer sits at the bottom of
   a short screen.
 - CI: E2E in Safari’s engine (WebKit, iPhone 15 profile) as its own job. It doesn’t block the
   deploy until its first runs are green; locally it runs with `WEBKIT=1`.
-- The full header (sections, theme, app button) shows from 1100px, where it fits in every
-  language; below, the menu. Below 420px the logo is the shield alone.
 - “Open-source licenses” in the footer: the build writes `licenses.txt` with the licence of every
   bundled package (fonts under OFL, jsQR under Apache-2.0, the rest MIT/ISC).
 - `npm run icons` regenerates the app icons from the logo.
 
 ### Changed
+
+- The full header (sections, language, theme, app button) shows from 1200px, where it fits in
+  every language; below, the menu. Below 420px the logo is the shield alone.
 
 - Landing and README describe the real status: the web app works on this device today.
 - Threat model reviewed for stage 1 (T7, T8, T9, T13 updated; T13 marked partial honestly).

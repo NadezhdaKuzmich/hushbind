@@ -8,21 +8,10 @@ import './styles/global.css'
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import { App } from './App'
-import { activateLocaleOrDefault, detectLocale } from './i18n/locale'
+import { activateLocaleOrDefault, detectLocale, readSavedLocale } from './i18n/locale'
 import { FramedNotice, isFramed } from './layout/FramedNotice'
 import { initTheme } from './lib/theme'
 import { registerServiceWorker } from './registerServiceWorker'
-
-const LOCALE_STORAGE_KEY = 'hushbind:locale'
-
-/** localStorage throws in some private modes — a saved locale is optional anyway. */
-function readSavedLocale(): string | null {
-  try {
-    return localStorage.getItem(LOCALE_STORAGE_KEY)
-  } catch {
-    return null
-  }
-}
 
 async function start(): Promise<void> {
   const root = document.getElementById('root')

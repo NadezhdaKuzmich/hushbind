@@ -369,6 +369,14 @@ msgstr "Join pairing"
 msgid "Kept the commitment and made its own key pair."
 msgstr "Kept the commitment and made its own key pair."
 
+#: src/components/LanguageMenu/LanguageMenu.tsx
+msgid "Language"
+msgstr "Language"
+
+#: src/components/LanguageMenu/LanguageMenu.tsx
+msgid "Language: {currentName}"
+msgstr "Language: {currentName}"
+
 #: src/layout/PageLoading.tsx
 msgid "Loading…"
 msgstr "Loading…"

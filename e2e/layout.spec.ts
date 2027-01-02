@@ -106,17 +106,17 @@ for (const locale of ['en-US', 'uk-UA']) {
   test.describe(`header, ${locale}`, () => {
     test.use({ locale })
 
-    test('keeps one row at every width: full from 1100px, with the menu below', async ({
+    test('keeps one row at every width: full from 1200px, with the menu below', async ({
       page,
     }) => {
       for (const path of ['/', '/#/app']) {
         await page.goto(path)
         // By place, not by name: the names are translated
         const sections = page.locator('header nav').first()
-        const menuButton = page.locator('header button[aria-expanded]')
-        for (const width of [320, 360, 390, 768, 1024, 1099, 1100, 1280, 1440]) {
+        const menuButton = page.locator('header button[aria-expanded]:not([aria-haspopup])')
+        for (const width of [320, 360, 390, 768, 1024, 1199, 1200, 1280, 1440]) {
           await page.setViewportSize({ width, height: 800 })
-          const wide = width >= 1100
+          const wide = width >= 1200
           await expect(sections, `${path} ${String(width)}px`).toBeVisible({ visible: wide })
           await expect(menuButton, `${path} ${String(width)}px`).toBeVisible({ visible: !wide })
           const problem = await page.evaluate(() => {

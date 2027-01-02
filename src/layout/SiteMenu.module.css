@@ -54,13 +54,13 @@
 }
 
 /* Only where the full header doesn't fit */
-@media (max-width: 1099px) {
+@media (max-width: 1199px) {
   .button {
     display: inline-flex;
   }
 }
 
-@media (min-width: 1100px) {
+@media (min-width: 1200px) {
   .panel {
     display: none;
   }

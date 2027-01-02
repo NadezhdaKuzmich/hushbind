@@ -2,6 +2,7 @@ import { Trans, useLingui } from '@lingui/react/macro'
 import type { MouseEvent } from 'react'
 import { ButtonLink } from '../components/Button'
 import { Icon } from '../components/Icon'
+import { LanguageMenu } from '../components/LanguageMenu'
 import { ThemeToggle } from '../components/ThemeToggle'
 import { APP_NAME } from '../config'
 import { MAIN_ID, toHref, type Route } from '../router'
@@ -23,8 +24,8 @@ export interface SiteHeaderProps {
 }
 
 /**
- * Top bar: skip link, logo, in-page navigation, theme, link into the app.
- * Where the full row doesn't fit (below 1100px), sections and theme move into the menu.
+ * Top bar: skip link, logo, in-page navigation, language, theme, link into the app.
+ * Where the full row doesn't fit (below 1200px), sections, language and theme move into the menu.
  * The skip link is the first focusable element so keyboard users can jump past the nav.
  */
 export function SiteHeader({ route }: SiteHeaderProps) {
@@ -56,6 +57,7 @@ export function SiteHeader({ route }: SiteHeaderProps) {
           </a>
         </nav>
         <div className={styles.tools}>
+          <LanguageMenu />
           <ThemeToggle />
         </div>
         {/* The app is one click away from every page; inside it, this is the way home */}

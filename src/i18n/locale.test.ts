@@ -1,4 +1,4 @@
-import { activateLocaleOrDefault, detectLocale, i18n } from './locale'
+import { activateLocaleOrDefault, detectLocale, i18n, localesForMenu } from './locale'
 
 describe('detectLocale', () => {
   it('prefers the saved choice', () => {
@@ -35,5 +35,12 @@ describe('activateLocaleOrDefault', () => {
     await expect(
       activateLocaleOrDefault('en', () => Promise.reject(new TypeError('Failed to fetch'))),
     ).rejects.toThrow('Failed to fetch')
+  })
+})
+
+describe('localesForMenu', () => {
+  it('puts the current language on top and keeps the others in order', () => {
+    expect(localesForMenu('en')).toEqual(['en', 'uk'])
+    expect(localesForMenu('uk')).toEqual(['uk', 'en'])
   })
 })

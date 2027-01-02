@@ -88,8 +88,8 @@
   gap: var(--space-1);
 }
 
-/* The whole row fits in every language from 1100px (Ukrainian needs ~1000): below, the menu */
-@media (max-width: 1099px) {
+/* The whole row fits in every language from 1200px (Ukrainian needs 1124): below, the menu */
+@media (max-width: 1199px) {
   .nav,
   .tools {
     display: none;

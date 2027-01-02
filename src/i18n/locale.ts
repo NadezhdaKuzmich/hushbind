@@ -10,6 +10,36 @@ export type Locale = (typeof SUPPORTED_LOCALES)[number]
 
 export const DEFAULT_LOCALE: Locale = 'en'
 
+/** Each language by its own name: how a reader finds theirs in the list. */
+export const LOCALE_NAMES: Record<Locale, string> = {
+  en: 'English',
+  uk: 'Українська',
+}
+
+/** The person's pick, if any: it wins over the device languages. */
+export const LOCALE_STORAGE_KEY = 'hushbind:locale'
+
+export function readSavedLocale(): string | null {
+  try {
+    return localStorage.getItem(LOCALE_STORAGE_KEY)
+  } catch {
+    return null
+  }
+}
+
+function saveLocale(locale: Locale): void {
+  try {
+    localStorage.setItem(LOCALE_STORAGE_KEY, locale)
+  } catch {
+    // Not saved: still in use for this visit
+  }
+}
+
+/** The languages for a menu: the current one on top, the rest in their usual order. */
+export function localesForMenu(current: string): Locale[] {
+  return [...SUPPORTED_LOCALES].sort((a, b) => Number(b === current) - Number(a === current))
+}
+
 function isSupported(value: string): value is Locale {
   return (SUPPORTED_LOCALES as readonly string[]).includes(value)
 }
@@ -46,6 +76,12 @@ export async function activateLocale(
   i18n.activate(locale)
   // Screen readers pick the voice from <html lang>
   document.documentElement.lang = locale
+}
+
+/** The person picks a language: loaded, shown at once, remembered. */
+export async function changeLocale(locale: Locale): Promise<void> {
+  await activateLocale(locale)
+  saveLocale(locale)
 }
 
 /**

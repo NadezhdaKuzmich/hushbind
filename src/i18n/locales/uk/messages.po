@@ -370,6 +370,14 @@ msgstr "Приєднатися до зв’язування"
 msgid "Kept the commitment and made its own key pair."
 msgstr "Зберіг зобов’язання й створив власну пару ключів."
 
+#: src/components/LanguageMenu/LanguageMenu.tsx
+msgid "Language"
+msgstr "Мова"
+
+#: src/components/LanguageMenu/LanguageMenu.tsx
+msgid "Language: {currentName}"
+msgstr "Мова: {currentName}"
+
 #: src/layout/PageLoading.tsx
 msgid "Loading…"
 msgstr "Завантаження…"
